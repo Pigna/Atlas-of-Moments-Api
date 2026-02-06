@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>AtlasOfMoments.Core</RootNamespace>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Mediator.Abstractions" Version="3.0.1"/>
+        <PackageReference Include="Mediator.SourceGenerator" Version="3.0.1">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.2" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Update="**\**Request.cs">
+            <DependentUpon>$([System.String]::Copy(%(Filename)).Replace('Request', 'Handler.cs'))</DependentUpon>
+        </Compile>
+        <Compile Update="**\**Response.cs">
+            <DependentUpon>$([System.String]::Copy(%(Filename)).Replace('Response', 'Handler.cs'))</DependentUpon>
+        </Compile>
+        <Compile Update="**\**Result.cs">
+            <DependentUpon>$([System.String]::Copy(%(Filename)).Replace('Result', 'Handler.cs'))</DependentUpon>
+        </Compile>
+        <Compile Update="**\**Error.cs">
+            <DependentUpon>$([System.String]::Copy(%(Filename)).Replace('Error', 'Handler.cs'))</DependentUpon>
+        </Compile>
+        <Compile Update="**\**ViewModel.cs">
+            <DependentUpon>$([System.String]::Copy(%(Filename)).Replace('ViewModel', 'Handler.cs'))</DependentUpon>
+        </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\AtlasOfMoments.Database\AtlasOfMoments.Database.csproj"/>
+        <ProjectReference Include="..\ResultWrapper\ResultWrapper.csproj" />
+    </ItemGroup>
+
+</Project>

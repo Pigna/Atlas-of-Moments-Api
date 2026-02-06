@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AtlasOfMoments.Api/AtlasOfMoments.Api.csproj" />
+  <Project Path="AtlasOfMoments.Core/AtlasOfMoments.Core.csproj" />
+  <Project Path="AtlasOfMoments.Database/AtlasOfMoments.Database.csproj" />
+  <Project Path="ResultWrapper/ResultWrapper.csproj" />
+</Solution>
