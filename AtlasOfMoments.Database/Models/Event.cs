@@ -1,4 +1,6 @@
-﻿namespace AtlasOfMoments.Database.Models;
+﻿using System;
+
+namespace AtlasOfMoments.Database.Models;
 
 public class Event
 {

@@ -1,3 +1,4 @@
+using System;
 using Mediator;
 using System.Runtime.Serialization;
 using ResultWrapper;

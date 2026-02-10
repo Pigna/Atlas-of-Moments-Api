@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.Extensions.Hosting;
 
 namespace AtlasOfMoments.Api.ApplicationExtensions;
 
