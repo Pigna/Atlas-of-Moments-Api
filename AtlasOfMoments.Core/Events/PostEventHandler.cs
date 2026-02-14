@@ -17,12 +17,13 @@ public class PostEventHandler : IRequestHandler<PostEventRequest, WrappedResult<
         _eventDatabaseContext = eventDatabaseContext;
     }
 
-    public async ValueTask<WrappedResult<PostEventResponse, PostEventError>> Handle(PostEventRequest request, CancellationToken cancellationToken)
+    public async ValueTask<WrappedResult<PostEventResponse, PostEventError>> Handle(PostEventRequest request,
+        CancellationToken cancellationToken)
     {
         // Validate request
         if (string.IsNullOrWhiteSpace(request.Title))
         {
-            return WrappedResult.Error<PostEventResponse, PostEventError>(PostEventError.TitleRequired);
+            return (PostEventError.TitleRequired, "Title is required");
         }
 
         // Create new event entity
@@ -36,24 +37,24 @@ public class PostEventHandler : IRequestHandler<PostEventRequest, WrappedResult<
 
         // Add to database
         _eventDatabaseContext.Events.Add(@event);
-        
+
         try
         {
             await _eventDatabaseContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {
-            return WrappedResult.Error<PostEventResponse, PostEventError>(PostEventError.ErrorSavingEvent);
+            return (PostEventError.ErrorSavingEvent, "An error occurred while saving the event");
         }
 
         // Map to ViewModel
         var eventViewModel = EventToViewModel(@event);
-        
+
         // Return response with ViewModel
-        return WrappedResult.Success<PostEventResponse, PostEventError>(new PostEventResponse
+        return new PostEventResponse
         {
             Event = eventViewModel
-        });
+        };
     }
 
     private static EventViewModel EventToViewModel(Event @event)

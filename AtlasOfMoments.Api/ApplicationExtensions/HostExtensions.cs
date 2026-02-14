@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Hosting;
+using Serilog;
 
 namespace AtlasOfMoments.Api.ApplicationExtensions;
 
@@ -14,5 +15,12 @@ internal static class HostExtensions
             options.ValidateScopes = true;
             options.ValidateOnBuild = true;
         });
+
+        host.UseSerilog((context, config) =>
+                config
+                    .ReadFrom.Configuration(context.Configuration)
+                    .Enrich.FromLogContext()
+            );
+
     }
 }

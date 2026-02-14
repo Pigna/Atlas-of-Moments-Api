@@ -10,6 +10,10 @@
 
     <ItemGroup>
       <PackageReference Include="Mediator.Abstractions" />
+      <PackageReference Include="Scalar.AspNetCore" />
+      <PackageReference Include="Serilog" />
+      <PackageReference Include="Serilog.AspNetCore" />
+      <PackageReference Include="Serilog.Sinks.Seq" />
     </ItemGroup>
 
 </Project>

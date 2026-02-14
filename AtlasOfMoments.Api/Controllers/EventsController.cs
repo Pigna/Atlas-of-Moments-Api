@@ -14,6 +14,7 @@ namespace AtlasOfMoments.Api.Controllers;
 public class EventsController : ControllerBase
 {
     private readonly IMediator _mediator;
+
     public EventsController(IMediator mediator) => _mediator = mediator;
 
     [HttpGet]
@@ -21,9 +22,8 @@ public class EventsController : ControllerBase
     {
         var request = new GetEventsRequest();
         var result = await _mediator.Send(request, cancellationToken);
-        
-        return result.Match<Results<Ok<GetEventsResponse>, BadRequest<string>>>(
-            success => TypedResults.Ok(success),
+
+        return result.Match<Results<Ok<GetEventsResponse>, BadRequest<string>>>(success => TypedResults.Ok(success),
             error => error switch
             {
                 GetEventsError.ErrorRetrievingEvents => TypedResults.BadRequest("An error occurred while processing the request."),
@@ -35,11 +35,14 @@ public class EventsController : ControllerBase
     [HttpGet("{id:guid}")]
     public async Task<Results<Ok<GetEventResponse>, BadRequest<string>, NotFound>> GetAsync(Guid id, CancellationToken cancellationToken)
     {
-        var request = new GetEventRequest { Id = id };
+        var request = new GetEventRequest
+        {
+            Id = id
+        };
+
         var result = await _mediator.Send(request, cancellationToken);
 
-        return result.Match<Results<Ok<GetEventResponse>, BadRequest<string>, NotFound>>(
-            success => TypedResults.Ok(success),
+        return result.Match<Results<Ok<GetEventResponse>, BadRequest<string>, NotFound>>(success => TypedResults.Ok(success),
             error => error switch
             {
                 GetEventError.EventNotFound => TypedResults.NotFound(),
@@ -49,9 +52,9 @@ public class EventsController : ControllerBase
         );
     }
 
-
     [HttpPost]
-    public async Task<Results<Created<PostEventResponse>, BadRequest<string>>> CreateAsync([FromBody] PostEventRequest request, CancellationToken cancellationToken)
+    public async Task<Results<Created<PostEventResponse>, BadRequest<string>>> CreateAsync([FromBody] PostEventRequest request,
+        CancellationToken cancellationToken)
     {
         var result = await _mediator.Send(request, cancellationToken);
 
@@ -67,15 +70,14 @@ public class EventsController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    public async Task<Results<Ok<PutEventResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id, [FromBody] PutEventRequest request, CancellationToken cancellationToken)
+    public async Task<Results<Ok<PutEventResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id, [FromBody] PutEventRequest request,
+        CancellationToken cancellationToken)
     {
-        if (id != request.Id) 
-            return TypedResults.BadRequest("ID mismatch between route and request body.");
+        if (id != request.Id) return TypedResults.BadRequest("ID mismatch between route and request body.");
 
         var result = await _mediator.Send(request, cancellationToken);
 
-        return result.Match<Results<Ok<PutEventResponse>, BadRequest<string>, NotFound>>(
-            success => TypedResults.Ok(success),
+        return result.Match<Results<Ok<PutEventResponse>, BadRequest<string>, NotFound>>(success => TypedResults.Ok(success),
             error => error switch
             {
                 PutEventError.EventNotFound => TypedResults.NotFound(),
@@ -89,11 +91,14 @@ public class EventsController : ControllerBase
     [HttpDelete("{id:guid}")]
     public async Task<Results<NoContent, BadRequest<string>, NotFound>> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
-        var request = new DeleteEventRequest { Id = id };
+        var request = new DeleteEventRequest
+        {
+            Id = id
+        };
+
         var result = await _mediator.Send(request, cancellationToken);
 
-        return result.Match<Results<NoContent, BadRequest<string>, NotFound>>(
-            success => TypedResults.NoContent(),
+        return result.Match<Results<NoContent, BadRequest<string>, NotFound>>(success => TypedResults.NoContent(),
             error => error switch
             {
                 DeleteEventError.EventNotFound => TypedResults.NotFound(),

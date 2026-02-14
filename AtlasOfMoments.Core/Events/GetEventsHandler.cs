@@ -20,26 +20,20 @@ public class GetEventsHandler : IRequestHandler<GetEventsRequest, WrappedResult<
     }
 
     // Implementation will go here
-    public async ValueTask<WrappedResult<GetEventsResponse, GetEventsError>> Handle(GetEventsRequest request, CancellationToken cancellationToken)
+    public async ValueTask<WrappedResult<GetEventsResponse, GetEventsError>> Handle(GetEventsRequest request,
+        CancellationToken cancellationToken)
     {
         // Get events from database
         var events = await _eventDatabaseContext.Events.AsNoTracking().ToListAsync(cancellationToken);
-        
-        // Check if result is correct
-        if (events == null)
-        {
-            // Handle error
-            return WrappedResult.Error<GetEventsResponse, GetEventsError>(GetEventsError.ErrorRetrievingEvents);
-        }
 
         // Map to ViewModel
-        var eventViewModels = new Collection<EventViewModel>(events.Select(EventToViewModel).ToList());
-        
+        var eventViewModels = new Collection<EventViewModel>(events.ConvertAll(EventToViewModel));
+
         // Return response with ViewModel list
-        return WrappedResult.Success<GetEventsResponse, GetEventsError>(new GetEventsResponse
+        return new GetEventsResponse
         {
             Events = eventViewModels
-        });
+        };
     }
 
     private static EventViewModel EventToViewModel(Event @event)

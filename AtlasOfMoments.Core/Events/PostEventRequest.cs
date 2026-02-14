@@ -10,10 +10,10 @@ public class PostEventRequest : IRequest<WrappedResult<PostEventResponse, PostEv
 {
     [DataMember]
     public required string Title { get; set; }
-    
+
     [DataMember]
     public string Description { get; set; } = string.Empty;
-    
+
     [DataMember]
     public required DateTime Date { get; set; }
 }

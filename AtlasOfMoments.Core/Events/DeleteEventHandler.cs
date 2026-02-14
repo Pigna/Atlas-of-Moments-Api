@@ -17,15 +17,16 @@ public class DeleteEventHandler : IRequestHandler<DeleteEventRequest, WrappedRes
         _eventDatabaseContext = eventDatabaseContext;
     }
 
-    public async ValueTask<WrappedResult<DeleteEventResponse, DeleteEventError>> Handle(DeleteEventRequest request, CancellationToken cancellationToken)
+    public async ValueTask<WrappedResult<DeleteEventResponse, DeleteEventError>> Handle(DeleteEventRequest request,
+        CancellationToken cancellationToken)
     {
         // Get existing event
         var @event = await _eventDatabaseContext.Events
             .FirstOrDefaultAsync(e => e.Id == request.Id, cancellationToken);
-        
+
         if (@event == null)
         {
-            return WrappedResult.Error<DeleteEventResponse, DeleteEventError>(DeleteEventError.EventNotFound);
+            return (DeleteEventError.EventNotFound, "Event not found");
         }
 
         // Remove event
@@ -38,14 +39,14 @@ public class DeleteEventHandler : IRequestHandler<DeleteEventRequest, WrappedRes
         }
         catch (Exception)
         {
-            return WrappedResult.Error<DeleteEventResponse, DeleteEventError>(DeleteEventError.ErrorDeletingEvent);
+            return (DeleteEventError.ErrorDeletingEvent, "An error occurred while deleting the event");
         }
-        
+
         // Return successful response
-        return WrappedResult.Success<DeleteEventResponse, DeleteEventError>(new DeleteEventResponse
+        return new DeleteEventResponse
         {
             Success = true,
             DeletedEventId = @event.Id
-        });
+        };
     }
 }

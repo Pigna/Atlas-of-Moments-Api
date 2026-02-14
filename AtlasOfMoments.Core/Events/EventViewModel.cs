@@ -11,10 +11,10 @@ public record EventViewModel
 
     [DataMember]
     public required string Title { get; set; }
-    
+
     [DataMember]
     public required string Description { get; set; }
-    
+
     [DataMember]
     public required DateTime Date { get; set; }
 }

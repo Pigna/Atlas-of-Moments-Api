@@ -18,21 +18,22 @@ public class PutEventHandler : IRequestHandler<PutEventRequest, WrappedResult<Pu
         _eventDatabaseContext = eventDatabaseContext;
     }
 
-    public async ValueTask<WrappedResult<PutEventResponse, PutEventError>> Handle(PutEventRequest request, CancellationToken cancellationToken)
+    public async ValueTask<WrappedResult<PutEventResponse, PutEventError>> Handle(PutEventRequest request,
+        CancellationToken cancellationToken)
     {
         // Validate request
         if (string.IsNullOrWhiteSpace(request.Title))
         {
-            return WrappedResult.Error<PutEventResponse, PutEventError>(PutEventError.TitleRequired);
+            return (PutEventError.TitleRequired, "Title is required");
         }
 
         // Get existing event
         var @event = await _eventDatabaseContext.Events
             .FirstOrDefaultAsync(e => e.Id == request.Id, cancellationToken);
-        
+
         if (@event == null)
         {
-            return WrappedResult.Error<PutEventResponse, PutEventError>(PutEventError.EventNotFound);
+            return (PutEventError.EventNotFound, "Event not found");
         }
 
         // Update event properties
@@ -47,17 +48,17 @@ public class PutEventHandler : IRequestHandler<PutEventRequest, WrappedResult<Pu
         }
         catch (Exception)
         {
-            return WrappedResult.Error<PutEventResponse, PutEventError>(PutEventError.ErrorUpdatingEvent);
+            return (PutEventError.ErrorUpdatingEvent, "An error occurred while updating the event");
         }
 
         // Map to ViewModel
         var eventViewModel = EventToViewModel(@event);
-        
+
         // Return response with ViewModel
-        return WrappedResult.Success<PutEventResponse, PutEventError>(new PutEventResponse
+        return new PutEventResponse
         {
             Event = eventViewModel
-        });
+        };
     }
 
     private static EventViewModel EventToViewModel(Event @event)

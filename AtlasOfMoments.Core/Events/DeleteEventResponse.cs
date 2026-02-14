@@ -8,7 +8,7 @@ public record DeleteEventResponse
 {
     [DataMember]
     public required bool Success { get; set; }
-    
+
     [DataMember]
     public required Guid DeletedEventId { get; set; }
 }

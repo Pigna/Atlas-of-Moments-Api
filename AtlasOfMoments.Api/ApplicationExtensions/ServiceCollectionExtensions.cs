@@ -19,13 +19,13 @@ internal static class ServiceCollectionExtensions
                 options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
             }
         );
-        
+
         services.AddHttpContextAccessor();
 
         // services.AddRouteKebaberizer();
         //Fluent validation
-        //Openapi
-        
+        services.AddOpenApi();
+
         services.AddControllers()
             .AddControllersAsServices()
             .AddJsonOptions(options =>
@@ -34,7 +34,7 @@ internal static class ServiceCollectionExtensions
                     options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
                 }
             );
-        
+
         services.AddDependencies(configuration);
     }
 

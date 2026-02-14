@@ -17,27 +17,28 @@ public class GetEventHandler : IRequestHandler<GetEventRequest, WrappedResult<Ge
         _eventDatabaseContext = eventDatabaseContext;
     }
 
-    public async ValueTask<WrappedResult<GetEventResponse, GetEventError>> Handle(GetEventRequest request, CancellationToken cancellationToken)
+    public async ValueTask<WrappedResult<GetEventResponse, GetEventError>> Handle(GetEventRequest request,
+        CancellationToken cancellationToken)
     {
         // Get event from database
         var @event = await _eventDatabaseContext.Events
             .AsNoTracking()
             .FirstOrDefaultAsync(e => e.Id == request.Id, cancellationToken);
-        
+
         // Check if event exists
         if (@event == null)
         {
-            return WrappedResult.Error<GetEventResponse, GetEventError>(GetEventError.EventNotFound);
+            return (GetEventError.EventNotFound, "Event not found");
         }
 
         // Map to ViewModel
         var eventViewModel = EventToViewModel(@event);
-        
+
         // Return response with ViewModel
-        return WrappedResult.Success<GetEventResponse, GetEventError>(new GetEventResponse
+        return new GetEventResponse
         {
             Event = eventViewModel
-        });
+        };
     }
 
     private static EventViewModel EventToViewModel(Event @event)

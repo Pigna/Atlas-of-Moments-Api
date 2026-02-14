@@ -19,5 +19,3 @@ public class EventDbContextFactory : IDesignTimeDbContextFactory<EventDbContext>
         return new EventDbContext(optionsBuilder.Options);
     }
 }
-
-

@@ -12,9 +12,9 @@ public static class ServiceCollectionExtensions
     public static void AddCoreServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddMediator(options => options.ServiceLifetime = ServiceLifetime.Transient);
-        
+
         //Validators
-        
+
         AddDependencies(services, configuration);
     }
 
