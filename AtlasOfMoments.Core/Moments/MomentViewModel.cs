@@ -1,10 +1,10 @@
 using System;
 using System.Runtime.Serialization;
 
-namespace AtlasOfMoments.Core.Events;
+namespace AtlasOfMoments.Core.Moments;
 
 [DataContract]
-public record EventViewModel
+public record MomentViewModel
 {
     [DataMember]
     public required Guid Id { get; set; }
@@ -18,3 +18,5 @@ public record EventViewModel
     [DataMember]
     public required string? Description { get; set; }
 }
+
+// Note: Consider renaming to MomentViewModel in a later pass; API currently expects MomentViewModel properties.

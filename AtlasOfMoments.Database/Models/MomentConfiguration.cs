@@ -22,22 +22,22 @@ public class MomentConfiguration : IEntityTypeConfiguration<Moment>
         builder.Property(e => e.PrivacySetting).HasConversion<string>().HasMaxLength(50);
 
         builder.HasIndex(e => e.CreatedByUserId);
-        builder.HasIndex(e => e.EventTypeId);
-        builder.HasIndex(e => e.OriginalEventId);
+        builder.HasIndex(e => e.MomentTypeId);
+        builder.HasIndex(e => e.OriginalMomentId);
 
         builder.HasOne(e => e.CreatedByUser)
-            .WithMany(u => u.CreatedEvents)
+            .WithMany(u => u.CreatedMoments)
             .HasForeignKey(e => e.CreatedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(e => e.EventType)
+        builder.HasOne(e => e.MomentType)
             .WithMany(et => et.Moments)
-            .HasForeignKey(e => e.EventTypeId)
+            .HasForeignKey(e => e.MomentTypeId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        builder.HasOne(e => e.OriginalEvent)
+        builder.HasOne(e => e.OriginalMoment)
             .WithMany()
-            .HasForeignKey(e => e.OriginalEventId)
+            .HasForeignKey(e => e.OriginalMomentId)
             .OnDelete(DeleteBehavior.SetNull);
     }
 }

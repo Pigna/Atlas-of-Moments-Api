@@ -12,16 +12,16 @@ public class TimelineMomentConfiguration : IEntityTypeConfiguration<TimelineMome
 
         builder.HasKey(tm => tm.Id);
         builder.Property(tm => tm.DisplayOrder).HasDefaultValue(0);
-        builder.HasIndex(tm => new { tm.TimelineId, tm.EventId }).IsUnique();
+        builder.HasIndex(tm => new { tm.TimelineId, tm.MomentId }).IsUnique();
 
         builder.HasOne(tm => tm.Timeline)
-            .WithMany(t => t.TimelineEvents)
+            .WithMany(t => t.TimelineMoments)
             .HasForeignKey(tm => tm.TimelineId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne(tm => tm.Event)
-            .WithMany(e => e.TimelineEvents)
-            .HasForeignKey(tm => tm.EventId)
+        builder.HasOne(tm => tm.Moment)
+            .WithMany(e => e.TimelineMoments)
+            .HasForeignKey(tm => tm.MomentId)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

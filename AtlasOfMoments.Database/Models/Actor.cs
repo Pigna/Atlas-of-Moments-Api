@@ -7,7 +7,9 @@ namespace AtlasOfMoments.Database.Models;
 public class Actor
 {
     public Guid Id { get; set; }
+
     public Guid? UserId { get; set; }
+
     public Guid? MapComponentId { get; set; }
 
     [Required]
@@ -28,10 +30,14 @@ public class Actor
 
     [MaxLength(4000)]
     public string? Notes { get; set; }
+
     public DateTime CreatedAt { get; set; }
+
     public DateTime UpdatedAt { get; set; }
 
     public User? User { get; set; }
+
     public MapComponent? MapComponent { get; set; }
-    public ICollection<MomentActor> EventActors { get; set; } = new List<MomentActor>();
+
+    public ICollection<MomentActor> MomentActors { get; set; } = [];
 }

@@ -3,14 +3,11 @@ using Mediator;
 using System.Runtime.Serialization;
 using ResultWrapper;
 
-namespace AtlasOfMoments.Core.Events;
+namespace AtlasOfMoments.Core.Moments;
 
 [DataContract]
-public class PutEventRequest : IRequest<WrappedResult<PutEventResponse, PutEventError>>
+public class PostMomentRequest : IRequest<WrappedResult<PostMomentResponse, PostMomentError>>
 {
-    [DataMember]
-    public required Guid Id { get; set; }
-
     [DataMember]
     public required string Title { get; set; }
 
@@ -18,5 +15,5 @@ public class PutEventRequest : IRequest<WrappedResult<PutEventResponse, PutEvent
     public string Description { get; set; } = string.Empty;
 
     [DataMember]
-    public required DateTime Date { get; set; }
+    public required DateTime DateTime { get; set; }
 }

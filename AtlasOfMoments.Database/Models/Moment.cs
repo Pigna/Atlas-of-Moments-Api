@@ -34,23 +34,36 @@ public class Moment
     public decimal? Longitude { get; set; }
 
     public PrivacySetting PrivacySetting { get; set; } = PrivacySetting.Private;
+
     public string? PersonalHighlights { get; set; }
+
     public bool IsOriginal { get; set; } = true;
 
     // System fields
     public Guid CreatedByUserId { get; set; }
-    public Guid? EventTypeId { get; set; }
-    public Guid? OriginalEventId { get; set; }
+
+    public Guid? MomentTypeId { get; set; }
+
+    public Guid? OriginalMomentId { get; set; }
+
     public DateTime CreatedAt { get; set; }
+
     public DateTime UpdatedAt { get; set; }
 
     // Navigation properties
     public User? CreatedByUser { get; set; }
-    public MomentType? EventType { get; set; }
-    public Moment? OriginalEvent { get; set; }
-    public ICollection<MomentImage> Images { get; set; } = new List<MomentImage>();
-    public ICollection<MomentTag> EventTags { get; set; } = new List<MomentTag>();
-    public ICollection<MomentActor> EventActors { get; set; } = new List<MomentActor>();
-    public ICollection<TimelineMoment> TimelineEvents { get; set; } = new List<TimelineMoment>();
-    public ICollection<MomentMapComponent> EventMapComponents { get; set; } = new List<MomentMapComponent>();
+
+    public MomentType? MomentType { get; set; }
+
+    public Moment? OriginalMoment { get; set; }
+
+    public ICollection<MomentImage> Images { get; set; } = [];
+
+    public ICollection<MomentTag> MomentTags { get; set; } = [];
+
+    public ICollection<MomentActor> MomentActors { get; set; } = [];
+
+    public ICollection<TimelineMoment> TimelineMoments { get; set; } = [];
+
+    public ICollection<MomentMapComponent> MomentMapComponents { get; set; } = [];
 }

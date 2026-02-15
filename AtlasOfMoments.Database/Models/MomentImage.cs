@@ -8,7 +8,7 @@ public class MomentImage
     public Guid Id { get; set; }
 
     [Required]
-    public Guid EventId { get; set; }
+    public Guid MomentId { get; set; }
 
     [Required]
     [Url]
@@ -23,5 +23,5 @@ public class MomentImage
 
     public DateTime UploadedAt { get; set; }
 
-    public Moment? Event { get; set; }
+    public Moment? Moment { get; set; }
 }

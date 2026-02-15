@@ -13,6 +13,6 @@ public class MomentImageConfiguration : IEntityTypeConfiguration<MomentImage>
         builder.HasKey(ei => ei.Id);
         builder.Property(ei => ei.ImageUrl).IsRequired().HasMaxLength(500);
         builder.Property(ei => ei.Caption).HasMaxLength(4000);
-        builder.HasIndex(ei => ei.EventId);
+        builder.HasIndex(ei => ei.MomentId);
     }
 }

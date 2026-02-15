@@ -13,7 +13,7 @@ public static class ServiceCollectionExtensions
     {
         var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
         var datasource = dataSourceBuilder.Build();
-        services.AddDbContext<EventDbContext>(options => options.UseNpgsql(datasource));
+        services.AddDbContext<MomentDbContext>(options => options.UseNpgsql(datasource));
 
         return services;
     }

@@ -6,7 +6,7 @@ namespace AtlasOfMoments.Database.Models;
 public class MomentActor
 {
     public Guid Id { get; set; }
-    public Guid EventId { get; set; }
+    public Guid MomentId { get; set; }
     public Guid ActorId { get; set; }
 
     public MomentActorRole Role { get; set; }
@@ -14,6 +14,6 @@ public class MomentActor
     public DateTime AddedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 
-    public Moment? Event { get; set; }
+    public Moment? Moment { get; set; }
     public Actor? Actor { get; set; }
 }

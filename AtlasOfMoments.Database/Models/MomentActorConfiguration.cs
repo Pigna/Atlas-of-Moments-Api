@@ -14,15 +14,15 @@ public class MomentActorConfiguration : IEntityTypeConfiguration<MomentActor>
         builder.Property(ea => ea.Role).HasConversion<string>().HasMaxLength(50);
         builder.Property(ea => ea.AttendanceStatus).HasConversion<string>().HasMaxLength(50);
 
-        builder.HasIndex(ea => new { ea.EventId, ea.ActorId }).IsUnique();
+        builder.HasIndex(ea => new { ea.MomentId, ea.ActorId }).IsUnique();
 
-        builder.HasOne(ea => ea.Event)
-            .WithMany(e => e.EventActors)
-            .HasForeignKey(ea => ea.EventId)
+        builder.HasOne(ea => ea.Moment)
+            .WithMany(e => e.MomentActors)
+            .HasForeignKey(ea => ea.MomentId)
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne(ea => ea.Actor)
-            .WithMany(a => a.EventActors)
+            .WithMany(a => a.MomentActors)
             .HasForeignKey(ea => ea.ActorId)
             .OnDelete(DeleteBehavior.Cascade);
     }

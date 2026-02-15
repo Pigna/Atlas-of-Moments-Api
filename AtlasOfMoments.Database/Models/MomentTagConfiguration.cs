@@ -11,15 +11,15 @@ public class MomentTagConfiguration : IEntityTypeConfiguration<MomentTag>
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.HasKey(et => et.Id);
-        builder.HasIndex(et => new { et.EventId, et.TagId }).IsUnique();
+        builder.HasIndex(et => new { et.MomentId, et.TagId }).IsUnique();
 
-        builder.HasOne(et => et.Event)
-            .WithMany(e => e.EventTags)
-            .HasForeignKey(et => et.EventId)
+        builder.HasOne(et => et.Moment)
+            .WithMany(e => e.MomentTags)
+            .HasForeignKey(et => et.MomentId)
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne(et => et.Tag)
-            .WithMany(t => t.EventTags)
+            .WithMany(t => t.MomentTags)
             .HasForeignKey(et => et.TagId)
             .OnDelete(DeleteBehavior.Cascade);
     }

@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <RootNamespace>AtlasOfMoments.Core</RootNamespace>
+        <noWarn>1591</noWarn>
     </PropertyGroup>
 
     <ItemGroup>

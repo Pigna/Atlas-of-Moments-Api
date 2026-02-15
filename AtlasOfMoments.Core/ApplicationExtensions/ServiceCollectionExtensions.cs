@@ -20,6 +20,6 @@ public static class ServiceCollectionExtensions
 
     private static void AddDependencies(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDatabaseServices(configuration.GetConnectionString(nameof(EventDbContext))!);
+        services.AddDatabaseServices(configuration.GetConnectionString(nameof(MomentDbContext))!);
     }
 }

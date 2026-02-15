@@ -1,14 +1,14 @@
 using System;
 using System.Runtime.Serialization;
 
-namespace AtlasOfMoments.Core.Events;
+namespace AtlasOfMoments.Core.Moments;
 
 [DataContract]
-public record DeleteEventResponse
+public record DeleteMomentResponse
 {
     [DataMember]
     public required bool Success { get; set; }
 
     [DataMember]
-    public required Guid DeletedEventId { get; set; }
+    public required Guid DeletedMomentId { get; set; }
 }

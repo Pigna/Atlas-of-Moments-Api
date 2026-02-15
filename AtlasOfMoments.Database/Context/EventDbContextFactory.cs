@@ -4,18 +4,18 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace AtlasOfMoments.Database.Context;
 
 /// <summary>
-/// Factory for creating EventDbContext instances at design time for EF Core migrations.
+/// Factory for creating MomentDbContext instances at design time for EF Core migrations.
 /// </summary>
-public class EventDbContextFactory : IDesignTimeDbContextFactory<EventDbContext>
+public class MomentDbContextFactory : IDesignTimeDbContextFactory<MomentDbContext>
 {
-    public EventDbContext CreateDbContext(string[] args)
+    public MomentDbContext CreateDbContext(string[] args)
     {
         const string connectionString = "Host=localhost;Port=5432;Database=AtlasOfMomentsDb;Username=postgres;Password=postgres;";
 
         // Configure DbContext options
-        var optionsBuilder = new DbContextOptionsBuilder<EventDbContext>();
+        var optionsBuilder = new DbContextOptionsBuilder<MomentDbContext>();
         optionsBuilder.UseNpgsql(connectionString);
 
-        return new EventDbContext(optionsBuilder.Options);
+        return new MomentDbContext(optionsBuilder.Options);
     }
 }

@@ -23,7 +23,7 @@ public class MapComponentConfiguration : IEntityTypeConfiguration<MapComponent>
         builder.Property(mc => mc.BoundaryData).HasColumnType(columnTypeVarcharMax);
         builder.Property(mc => mc.CoordinateSystem).HasColumnType(columnTypeVarcharMax);
         builder.Property(mc => mc.DefaultView).HasColumnType(columnTypeVarcharMax);
-        builder.Property(mc => mc.EventDisplaySettings).HasColumnType(columnTypeVarcharMax);
+        builder.Property(mc => mc.MomentDisplaySettings).HasColumnType(columnTypeVarcharMax);
         builder.Property(mc => mc.StyleConfiguration).HasColumnType(columnTypeVarcharMax);
 
         builder.HasIndex(mc => mc.UserId);
