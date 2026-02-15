@@ -13,8 +13,8 @@ public record EventViewModel
     public required string Title { get; set; }
 
     [DataMember]
-    public required string Description { get; set; }
+    public required DateTime DateTime { get; set; }
 
     [DataMember]
-    public required DateTime Date { get; set; }
+    public required string? Description { get; set; }
 }

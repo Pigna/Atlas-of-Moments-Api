@@ -27,12 +27,12 @@ public class PostEventHandler : IRequestHandler<PostEventRequest, WrappedResult<
         }
 
         // Create new event entity
-        var @event = new Event
+        var @event = new Moment
         {
             Id = Guid.NewGuid(),
             Title = request.Title,
             Description = request.Description,
-            Date = request.Date,
+            DateTime = request.DateTime,
         };
 
         // Add to database
@@ -57,14 +57,14 @@ public class PostEventHandler : IRequestHandler<PostEventRequest, WrappedResult<
         };
     }
 
-    private static EventViewModel EventToViewModel(Event @event)
+    private static EventViewModel EventToViewModel(Moment moment)
     {
         return new EventViewModel
         {
-            Id = @event.Id,
-            Title = @event.Title,
-            Description = @event.Description,
-            Date = @event.Date,
+            Id = moment.Id,
+            Title = moment.Title,
+            Description = moment.Description,
+            DateTime = moment.DateTime,
         };
     }
 }

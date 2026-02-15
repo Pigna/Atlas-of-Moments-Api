@@ -36,14 +36,14 @@ public class GetEventsHandler : IRequestHandler<GetEventsRequest, WrappedResult<
         };
     }
 
-    private static EventViewModel EventToViewModel(Event @event)
+    private static EventViewModel EventToViewModel(Moment moment)
     {
         return new EventViewModel
         {
-            Id = @event.Id,
-            Title = @event.Title,
-            Description = @event.Description,
-            Date = @event.Date,
+            Id = moment.Id,
+            Title = moment.Title,
+            Description = moment.Description,
+            DateTime = moment.DateTime,
         };
     }
 }

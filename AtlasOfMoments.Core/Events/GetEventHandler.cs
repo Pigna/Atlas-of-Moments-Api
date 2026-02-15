@@ -28,7 +28,7 @@ public class GetEventHandler : IRequestHandler<GetEventRequest, WrappedResult<Ge
         // Check if event exists
         if (@event == null)
         {
-            return (GetEventError.EventNotFound, "Event not found");
+            return (GetEventError.EventNotFound, "Moment not found");
         }
 
         // Map to ViewModel
@@ -41,14 +41,14 @@ public class GetEventHandler : IRequestHandler<GetEventRequest, WrappedResult<Ge
         };
     }
 
-    private static EventViewModel EventToViewModel(Event @event)
+    private static EventViewModel EventToViewModel(Moment moment)
     {
         return new EventViewModel
         {
-            Id = @event.Id,
-            Title = @event.Title,
-            Description = @event.Description,
-            Date = @event.Date,
+            Id = moment.Id,
+            Title = moment.Title,
+            Description = moment.Description,
+            DateTime = moment.DateTime,
         };
     }
 }

@@ -33,13 +33,13 @@ public class PutEventHandler : IRequestHandler<PutEventRequest, WrappedResult<Pu
 
         if (@event == null)
         {
-            return (PutEventError.EventNotFound, "Event not found");
+            return (PutEventError.EventNotFound, "Moment not found");
         }
 
         // Update event properties
         @event.Title = request.Title;
         @event.Description = request.Description;
-        @event.Date = request.Date;
+        @event.DateTime = request.Date;
 
         // Save changes
         try
@@ -61,14 +61,14 @@ public class PutEventHandler : IRequestHandler<PutEventRequest, WrappedResult<Pu
         };
     }
 
-    private static EventViewModel EventToViewModel(Event @event)
+    private static EventViewModel EventToViewModel(Moment moment)
     {
         return new EventViewModel
         {
-            Id = @event.Id,
-            Title = @event.Title,
-            Description = @event.Description,
-            Date = @event.Date,
+            Id = moment.Id,
+            Title = moment.Title,
+            Description = moment.Description,
+            DateTime = moment.DateTime,
         };
     }
 }

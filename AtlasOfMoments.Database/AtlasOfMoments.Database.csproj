@@ -2,7 +2,21 @@
 
     <PropertyGroup>
         <RootNamespace>AtlasOfMoments.Database</RootNamespace>
+        <noWarn>1591</noWarn>
     </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="FluentValidation" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Update="**\**Validator.cs">
+            <DependentUpon>$([System.String]::Copy(%(Filename)).Replace('Validator', '.cs'))</DependentUpon>
+        </Compile>
+        <Compile Update="**\**Configuration.cs">
+            <DependentUpon>$([System.String]::Copy(%(Filename)).Replace('Configuration', '.cs'))</DependentUpon>
+        </Compile>
+    </ItemGroup>
 
 <!--    <ItemGroup>-->
 <!--      <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />-->

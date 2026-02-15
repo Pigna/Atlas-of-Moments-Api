@@ -26,7 +26,7 @@ public class DeleteEventHandler : IRequestHandler<DeleteEventRequest, WrappedRes
 
         if (@event == null)
         {
-            return (DeleteEventError.EventNotFound, "Event not found");
+            return (DeleteEventError.EventNotFound, "Moment not found");
         }
 
         // Remove event

@@ -15,5 +15,5 @@ public class PostEventRequest : IRequest<WrappedResult<PostEventResponse, PostEv
     public string Description { get; set; } = string.Empty;
 
     [DataMember]
-    public required DateTime Date { get; set; }
+    public required DateTime DateTime { get; set; }
 }
