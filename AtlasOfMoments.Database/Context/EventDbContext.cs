@@ -1,3 +1,4 @@
+using System;
 using AtlasOfMoments.Database.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
@@ -22,6 +23,8 @@ public class MomentDbContext(DbContextOptions<MomentDbContext> options) : DbCont
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        ArgumentNullException.ThrowIfNull(modelBuilder);
+
         // Apply all IEntityTypeConfiguration<T> implementations from this assembly.
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
     }
