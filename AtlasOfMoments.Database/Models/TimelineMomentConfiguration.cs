@@ -12,7 +12,13 @@ public class TimelineMomentConfiguration : IEntityTypeConfiguration<TimelineMome
 
         builder.HasKey(tm => tm.Id);
         builder.Property(tm => tm.DisplayOrder).HasDefaultValue(0);
-        builder.HasIndex(tm => new { tm.TimelineId, tm.MomentId }).IsUnique();
+        builder.HasIndex(tm => new
+                {
+                    tm.TimelineId,
+                    tm.MomentId
+                }
+            )
+            .IsUnique();
 
         builder.HasOne(tm => tm.Timeline)
             .WithMany(t => t.TimelineMoments)

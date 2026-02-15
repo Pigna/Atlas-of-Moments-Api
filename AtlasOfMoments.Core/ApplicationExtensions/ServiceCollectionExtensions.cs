@@ -15,7 +15,7 @@ public static class ServiceCollectionExtensions
 
         //Validators
 
-        AddDependencies(services, configuration);
+        services.AddDependencies(configuration);
     }
 
     private static void AddDependencies(this IServiceCollection services, IConfiguration configuration)

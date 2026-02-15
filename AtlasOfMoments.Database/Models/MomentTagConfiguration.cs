@@ -11,7 +11,13 @@ public class MomentTagConfiguration : IEntityTypeConfiguration<MomentTag>
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.HasKey(et => et.Id);
-        builder.HasIndex(et => new { et.MomentId, et.TagId }).IsUnique();
+        builder.HasIndex(et => new
+                {
+                    et.MomentId,
+                    et.TagId
+                }
+            )
+            .IsUnique();
 
         builder.HasOne(et => et.Moment)
             .WithMany(e => e.MomentTags)

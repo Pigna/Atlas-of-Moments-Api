@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Database.Context;
@@ -43,7 +42,7 @@ public class GetMomentsHandler : IRequestHandler<GetMomentsRequest, WrappedResul
             Id = moment.Id,
             Title = moment.Title,
             Description = moment.Description,
-            DateTime = moment.DateTime,
+            DateTime = moment.DateTime
         };
     }
 }

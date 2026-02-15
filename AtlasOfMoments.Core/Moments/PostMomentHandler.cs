@@ -32,7 +32,7 @@ public class PostMomentHandler : IRequestHandler<PostMomentRequest, WrappedResul
             Id = Guid.NewGuid(),
             Title = request.Title,
             Description = request.Description,
-            DateTime = request.DateTime,
+            DateTime = request.DateTime
         };
 
         // Add to database
@@ -64,7 +64,7 @@ public class PostMomentHandler : IRequestHandler<PostMomentRequest, WrappedResul
             Id = moment.Id,
             Title = moment.Title,
             Description = moment.Description,
-            DateTime = moment.DateTime,
+            DateTime = moment.DateTime
         };
     }
 }

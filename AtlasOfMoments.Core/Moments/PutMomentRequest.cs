@@ -1,6 +1,6 @@
 using System;
-using Mediator;
 using System.Runtime.Serialization;
+using Mediator;
 using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Moments;

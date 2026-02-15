@@ -13,7 +13,13 @@ public class MomentMapComponentConfiguration : IEntityTypeConfiguration<MomentMa
         builder.HasKey(emc => emc.Id);
         builder.Property(emc => emc.CoordinateX).HasPrecision(18, 6);
         builder.Property(emc => emc.CoordinateY).HasPrecision(18, 6);
-        builder.HasIndex(emc => new { emc.MomentId, emc.MapComponentId }).IsUnique();
+        builder.HasIndex(emc => new
+                {
+                    emc.MomentId,
+                    emc.MapComponentId
+                }
+            )
+            .IsUnique();
 
         builder.HasOne(emc => emc.Moment)
             .WithMany(e => e.MomentMapComponents)

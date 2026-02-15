@@ -14,7 +14,13 @@ public class MomentActorConfiguration : IEntityTypeConfiguration<MomentActor>
         builder.Property(ea => ea.Role).HasConversion<string>().HasMaxLength(50);
         builder.Property(ea => ea.AttendanceStatus).HasConversion<string>().HasMaxLength(50);
 
-        builder.HasIndex(ea => new { ea.MomentId, ea.ActorId }).IsUnique();
+        builder.HasIndex(ea => new
+                {
+                    ea.MomentId,
+                    ea.ActorId
+                }
+            )
+            .IsUnique();
 
         builder.HasOne(ea => ea.Moment)
             .WithMany(e => e.MomentActors)

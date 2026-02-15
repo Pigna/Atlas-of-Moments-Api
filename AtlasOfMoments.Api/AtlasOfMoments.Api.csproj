@@ -3,18 +3,18 @@
     <PropertyGroup>
         <RootNamespace>AtlasOfMoments.Api</RootNamespace>
     </PropertyGroup>
-    
+
     <ItemGroup>
         <ProjectReference Include="..\AtlasOfMoments.Core\AtlasOfMoments.Core.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
-      <PackageReference Include="Mediator.Abstractions" />
-      <PackageReference Include="Scalar.AspNetCore" />
-      <PackageReference Include="Serilog" />
-      <PackageReference Include="Serilog.AspNetCore" />
-      <PackageReference Include="Serilog.Sinks.Seq" />
+        <PackageReference Include="FluentValidation.DependencyInjectionExtensions"/>
+        <PackageReference Include="Mediator.Abstractions"/>
+        <PackageReference Include="Scalar.AspNetCore"/>
+        <PackageReference Include="Serilog"/>
+        <PackageReference Include="Serilog.AspNetCore"/>
+        <PackageReference Include="Serilog.Sinks.Seq"/>
     </ItemGroup>
 
 </Project>

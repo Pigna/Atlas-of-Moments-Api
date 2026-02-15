@@ -11,16 +11,16 @@ internal static class HostExtensions
     {
         host.ConfigureHostOptions(options => options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore);
         host.UseDefaultServiceProvider(options =>
-        {
-            options.ValidateScopes = true;
-            options.ValidateOnBuild = true;
-        });
+            {
+                options.ValidateScopes = true;
+                options.ValidateOnBuild = true;
+            }
+        );
 
         host.UseSerilog((context, config) =>
-                config
-                    .ReadFrom.Configuration(context.Configuration)
-                    .Enrich.FromLogContext()
-            );
-
+            config
+                .ReadFrom.Configuration(context.Configuration)
+                .Enrich.FromLogContext()
+        );
     }
 }

@@ -1,0 +1,46 @@
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
+using AtlasOfMoments.Database.Context;
+using Mediator;
+using Microsoft.EntityFrameworkCore;
+using ResultWrapper;
+
+namespace AtlasOfMoments.Core.MapComponents;
+
+public class DeleteMapComponentHandler : IRequestHandler<DeleteMapComponentRequest,
+    WrappedResult<DeleteMapComponentResponse, DeleteMapComponentError>>
+{
+    private readonly MomentDbContext _db;
+
+    public DeleteMapComponentHandler(MomentDbContext db)
+    {
+        _db = db;
+    }
+
+    public async ValueTask<WrappedResult<DeleteMapComponentResponse, DeleteMapComponentError>> Handle(DeleteMapComponentRequest request,
+        CancellationToken cancellationToken)
+    {
+        var mc = await _db.MapComponents.FirstOrDefaultAsync(m => m.Id == request.Id, cancellationToken);
+        if (mc == null)
+        {
+            return (DeleteMapComponentError.MapComponentNotFound, "MapComponent not found");
+        }
+
+        _db.MapComponents.Remove(mc);
+        try
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (Exception)
+        {
+            return (DeleteMapComponentError.ErrorDeletingMapComponent, "An error occurred while deleting the map component");
+        }
+
+        return new DeleteMapComponentResponse
+        {
+            Success = true,
+            DeletedMapComponentId = mc.Id
+        };
+    }
+}

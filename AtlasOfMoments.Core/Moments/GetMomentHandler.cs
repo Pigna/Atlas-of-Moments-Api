@@ -1,6 +1,5 @@
 using System.Threading;
 using System.Threading.Tasks;
-using AtlasOfMoments.Core.Moments;
 using AtlasOfMoments.Database.Context;
 using AtlasOfMoments.Database.Models;
 using Mediator;
@@ -49,7 +48,7 @@ public class GetMomentHandler : IRequestHandler<GetMomentRequest, WrappedResult<
             Id = moment.Id,
             Title = moment.Title,
             Description = moment.Description,
-            DateTime = moment.DateTime,
+            DateTime = moment.DateTime
         };
     }
 }

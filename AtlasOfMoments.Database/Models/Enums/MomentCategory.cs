@@ -9,4 +9,3 @@ public enum MomentCategory
     PublicMoments = 4,
     CollaborativeMoments = 5
 }
-

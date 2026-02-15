@@ -17,7 +17,9 @@ public static class WrappedResult
     /// <returns>A result containing the success value.</returns>
     public static WrappedResult<TValue, TErrorCode> Success<TValue, TErrorCode>(TValue value)
         where TErrorCode : Enum
-        => new(value);
+    {
+        return new WrappedResult<TValue, TErrorCode>(value);
+    }
 
     /// <summary>
     /// Creates an error result with a default error message.
@@ -26,7 +28,9 @@ public static class WrappedResult
     /// <returns>A result containing the error value.</returns>
     public static WrappedResult<TValue, TErrorCode> Error<TValue, TErrorCode>(TErrorCode errorValue)
         where TErrorCode : Enum
-        => new(errorValue);
+    {
+        return new WrappedResult<TValue, TErrorCode>(errorValue);
+    }
 
     /// <summary>
     /// Creates an error result.
@@ -36,7 +40,9 @@ public static class WrappedResult
     /// <returns>A result containing the error value.</returns>
     public static WrappedResult<TValue, TErrorCode> Error<TValue, TErrorCode>(TErrorCode errorValue, object errorObject)
         where TErrorCode : Enum
-        => new(errorValue, errorObject);
+    {
+        return new WrappedResult<TValue, TErrorCode>(errorValue, errorObject);
+    }
 }
 
 /// <summary>
@@ -45,11 +51,32 @@ public static class WrappedResult
 /// <typeparam name="TValue">The type for a successful result.</typeparam>
 /// <typeparam name="TErrorCode">The (enum) code for an error result.</typeparam>
 [SuppressMessage("ReSharper", "MemberCanBePrivate.Global")]
-[SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "The named alternatives are provided in the non-generic ResultWrapper class.")]
+[SuppressMessage("Usage", "CA2225:Operator overloads have named alternates",
+    Justification = "The named alternatives are provided in the non-generic ResultWrapper class."
+)]
 public class WrappedResult<TValue, TErrorCode>
     where TErrorCode : Enum
 {
     private const string FallbackErrorMessage = "An error occurred";
+
+    internal WrappedResult(TErrorCode errorCode, object errorValue)
+    {
+        ErrorCode = errorCode;
+        ErrorValue = errorValue;
+        IsError = true;
+    }
+
+    internal WrappedResult(TErrorCode errorCode)
+    {
+        ErrorCode = errorCode;
+        IsError = true;
+    }
+
+    internal WrappedResult(TValue value)
+    {
+        Value = value;
+        IsError = false;
+    }
 
     /// <summary>
     /// Indicates if the result is an error.
@@ -116,51 +143,43 @@ public class WrappedResult<TValue, TErrorCode>
             : onError(ErrorCode!);
     }
 
-    internal WrappedResult(TErrorCode errorCode, object errorValue)
-    {
-        ErrorCode = errorCode;
-        ErrorValue = errorValue;
-        IsError = true;
-    }
-
-    internal WrappedResult(TErrorCode errorCode)
-    {
-        ErrorCode = errorCode;
-        IsError = true;
-    }
-
-    internal WrappedResult(TValue value)
-    {
-        Value = value;
-        IsError = false;
-    }
-
     /// <summary>
     /// Creates a success result.
     /// </summary>
     /// <param name="value">The success value.</param>
     /// <returns>A result containing the success value.</returns>
-    public static implicit operator WrappedResult<TValue, TErrorCode>(TValue value) => new(value);
+    public static implicit operator WrappedResult<TValue, TErrorCode>(TValue value)
+    {
+        return new WrappedResult<TValue, TErrorCode>(value);
+    }
 
     /// <summary>
     /// Creates an error result with a default error value.
     /// </summary>
     /// <param name="errorCode">The error code</param>
     /// <returns>A result containing the error value.</returns>
-
-    public static implicit operator WrappedResult<TValue, TErrorCode>(TErrorCode errorCode) => new(errorCode);
+    public static implicit operator WrappedResult<TValue, TErrorCode>(TErrorCode errorCode)
+    {
+        return new WrappedResult<TValue, TErrorCode>(errorCode);
+    }
 
     /// <summary>
     /// Creates an error result with the given error value.
     /// </summary>
     /// <param name="errorTuple">Tuple containing the error code and the error value</param>
     /// <returns>A result containing the error code and error value.</returns>
-    public static implicit operator WrappedResult<TValue, TErrorCode>((TErrorCode ErrorCode, object ErrorValue) errorTuple) => new(errorTuple.ErrorCode, errorTuple.ErrorValue);
+    public static implicit operator WrappedResult<TValue, TErrorCode>((TErrorCode ErrorCode, object ErrorValue) errorTuple)
+    {
+        return new WrappedResult<TValue, TErrorCode>(errorTuple.ErrorCode, errorTuple.ErrorValue);
+    }
 
     /// <summary>
     /// Converts the result to the success value.
     /// </summary>
     /// <param name="wrapper">The success result.</param>
     /// <returns>The success value.</returns>
-    public static implicit operator TValue(WrappedResult<TValue, TErrorCode> wrapper) => wrapper.Value;
+    public static implicit operator TValue(WrappedResult<TValue, TErrorCode> wrapper)
+    {
+        return wrapper.Value;
+    }
 }

@@ -24,16 +24,16 @@
 
     <ItemGroup>
         <ProjectReference Include="..\AtlasOfMoments.Database\AtlasOfMoments.Database.csproj"/>
-        <ProjectReference Include="..\ResultWrapper\ResultWrapper.csproj" />
+        <ProjectReference Include="..\ResultWrapper\ResultWrapper.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Mediator.Abstractions" />
-      <PackageReference Include="Mediator.SourceGenerator">
-        <PrivateAssets>all</PrivateAssets>
-        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      </PackageReference>
-      <PackageReference Remove="FluentValidation" />
+        <PackageReference Include="Mediator.Abstractions"/>
+        <PackageReference Include="Mediator.SourceGenerator">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Remove="FluentValidation"/>
     </ItemGroup>
 
 </Project>

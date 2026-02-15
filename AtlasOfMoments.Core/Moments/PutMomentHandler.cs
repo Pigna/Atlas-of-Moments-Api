@@ -68,7 +68,7 @@ public class PutMomentHandler : IRequestHandler<PutMomentRequest, WrappedResult<
             Id = moment.Id,
             Title = moment.Title,
             Description = moment.Description,
-            DateTime = moment.DateTime,
+            DateTime = moment.DateTime
         };
     }
 }

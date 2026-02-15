@@ -1,8 +1,8 @@
 <Project>
     <PropertyGroup Label="Package">
         <Company>Atlas of Moments</Company>
-<!--        <RepositoryUrl>https://git.atlasofmoments.eu</RepositoryUrl>-->
-<!--        <RepositoryType>git</RepositoryType>-->
+        <!--        <RepositoryUrl>https://git.atlasofmoments.eu</RepositoryUrl>-->
+        <!--        <RepositoryType>git</RepositoryType>-->
     </PropertyGroup>
 
     <PropertyGroup>
@@ -66,13 +66,13 @@
         <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions"/>
     </ItemGroup>
     <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Database'))">
-        <PackageReference Include="AspNetCore.HealthChecks.NpgSql" />
+        <PackageReference Include="AspNetCore.HealthChecks.NpgSql"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions"/>
-        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
     </ItemGroup>
 
     <!--Unit test projects config-->

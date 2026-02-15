@@ -15,7 +15,10 @@ internal sealed class MomentsController : ControllerBase
 {
     private readonly IMediator _mediator;
 
-    public MomentsController(IMediator mediator) => _mediator = mediator;
+    public MomentsController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
 
     [HttpGet]
     public async Task<Results<Ok<GetMomentsResponse>, BadRequest<string>>> GetAllAsync(CancellationToken cancellationToken)
@@ -70,10 +73,14 @@ internal sealed class MomentsController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    public async Task<Results<Ok<PutMomentResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id, [FromBody] PutMomentRequest request,
+    public async Task<Results<Ok<PutMomentResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id,
+        [FromBody] PutMomentRequest request,
         CancellationToken cancellationToken)
     {
-        if (id != request.Id) return TypedResults.BadRequest("ID mismatch between route and request body.");
+        if (id != request.Id)
+        {
+            return TypedResults.BadRequest("ID mismatch between route and request body.");
+        }
 
         var result = await _mediator.Send(request, cancellationToken);
 

@@ -11,7 +11,13 @@ public class TimelineMapComponentConfiguration : IEntityTypeConfiguration<Timeli
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.HasKey(tmc => tmc.Id);
-        builder.HasIndex(tmc => new { tmc.TimelineId, tmc.MapComponentId }).IsUnique();
+        builder.HasIndex(tmc => new
+                {
+                    tmc.TimelineId,
+                    tmc.MapComponentId
+                }
+            )
+            .IsUnique();
 
         builder.HasOne(tmc => tmc.Timeline)
             .WithMany(t => t.TimelineMapComponents)

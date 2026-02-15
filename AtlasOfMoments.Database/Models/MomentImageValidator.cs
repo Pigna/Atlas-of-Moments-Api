@@ -12,7 +12,8 @@ public class MomentImageValidator : AbstractValidator<MomentImage>
         RuleFor(ei => ei.ImageUrl)
             .NotEmpty()
             .MaximumLength(500)
-            .Must(url => Uri.IsWellFormedUriString(url, UriKind.Absolute)).WithMessage("ImageUrl must be a valid absolute URL");
+            .Must(url => Uri.IsWellFormedUriString(url, UriKind.Absolute))
+            .WithMessage("ImageUrl must be a valid absolute URL");
 
         RuleFor(ei => ei.Caption)
             .MaximumLength(4000);

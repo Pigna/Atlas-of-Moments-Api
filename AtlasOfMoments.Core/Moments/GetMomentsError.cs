@@ -1,6 +1,3 @@
 namespace AtlasOfMoments.Core.Moments;
 
-public enum GetMomentsError
-{
-    ErrorRetrievingMoments
-}
+public enum GetMomentsError { ErrorRetrievingMoments }
