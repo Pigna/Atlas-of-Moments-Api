@@ -1,27 +1,51 @@
 using System;
-using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.Serialization;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
+[DataContract]
 public class MomentImage
 {
+    [DataMember]
     public Guid Id { get; set; }
 
-    [Required]
+    [DataMember]
     public Guid MomentId { get; set; }
 
-    [Required]
-    [Url]
-    [MaxLength(500)]
-    public string ImageUrl { get; set; } = string.Empty;
+    [DataMember]
+    public required Uri ImageUrl { get; set; }
 
-    [MaxLength(4000)]
+    [DataMember]
     public string? Caption { get; set; }
 
-    [Range(0, int.MaxValue)]
+    [DataMember]
     public int DisplayOrder { get; set; }
 
+    [DataMember]
     public DateTime UploadedAt { get; set; }
 
+    [DataMember]
     public Moment? Moment { get; set; }
+}
+
+[SuppressMessage("Microsoft.Performance", "CA1812: Avoid uninstantiated internal classes", Justification = "Used by EF Core")]
+internal sealed class MomentImageTypeConfiguration : IEntityTypeConfiguration<MomentImage>
+{
+    public void Configure(EntityTypeBuilder<MomentImage> builder)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        builder.HasKey(ei => ei.Id);
+        builder.Property(ei => ei.ImageUrl).HasMaxLength(500);
+        builder.Property(ei => ei.Caption).HasMaxLength(4000);
+        builder.HasIndex(ei => ei.MomentId);
+
+        builder.HasOne(ei => ei.Moment)
+            .WithMany(e => e.Images)
+            .HasForeignKey(ei => ei.MomentId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
 }

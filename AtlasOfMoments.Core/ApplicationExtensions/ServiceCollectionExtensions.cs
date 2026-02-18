@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
+using AtlasOfMoments.Core.Users;
 using AtlasOfMoments.Database.ApplicationExtensions;
 using AtlasOfMoments.Database.Context;
+using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,7 +15,8 @@ public static class ServiceCollectionExtensions
     {
         services.AddMediator(options => options.ServiceLifetime = ServiceLifetime.Transient);
 
-        //Validators
+        // Register FluentValidation validators from the Core assembly
+        services.AddValidatorsFromAssemblyContaining<PostUserRequest>();
 
         services.AddDependencies(configuration);
     }

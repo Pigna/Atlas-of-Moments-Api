@@ -3,6 +3,6 @@ using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Timelines;
 
-public class GetTimelinesRequest : IRequest<WrappedResult<GetTimelinesResponse, GetTimelinesError>>
+public record GetTimelinesRequest : IRequest<WrappedResult<GetTimelinesResponse, GetTimelinesError>>
 {
 }

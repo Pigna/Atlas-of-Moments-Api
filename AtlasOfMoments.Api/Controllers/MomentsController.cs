@@ -1,4 +1,5 @@
 using System;
+using System.Net.Mime;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Core.Moments;
@@ -10,7 +11,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace AtlasOfMoments.Api.Controllers;
 
 [ApiController]
-[Route("moments")]
+[Route("[controller]")]
+[Consumes(MediaTypeNames.Application.Json)]
+[Produces(MediaTypeNames.Application.Json)]
 internal sealed class MomentsController : ControllerBase
 {
     private readonly IMediator _mediator;

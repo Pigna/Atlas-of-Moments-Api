@@ -1,4 +1,5 @@
 using System;
+using System.Net.Mime;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Core.Users;
@@ -6,11 +7,14 @@ using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Formatters;
 
 namespace AtlasOfMoments.Api.Controllers;
 
 [ApiController]
-[Route("users")]
+[Route("[controller]")]
+[Consumes(MediaTypeNames.Application.Json)]
+[Produces(MediaTypeNames.Application.Json)]
 internal sealed class UsersController : ControllerBase
 {
     private readonly IMediator _mediator;

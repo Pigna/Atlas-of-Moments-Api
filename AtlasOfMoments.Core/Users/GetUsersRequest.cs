@@ -3,6 +3,6 @@ using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Users;
 
-public class GetUsersRequest : IRequest<WrappedResult<GetUsersResponse, GetUsersError>>
+public record GetUsersRequest : IRequest<WrappedResult<GetUsersResponse, GetUsersError>>
 {
 }

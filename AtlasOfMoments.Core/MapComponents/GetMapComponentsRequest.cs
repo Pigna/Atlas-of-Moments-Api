@@ -3,6 +3,6 @@ using ResultWrapper;
 
 namespace AtlasOfMoments.Core.MapComponents;
 
-public class GetMapComponentsRequest : IRequest<WrappedResult<GetMapComponentsResponse, GetMapComponentsError>>
+public record GetMapComponentsRequest : IRequest<WrappedResult<GetMapComponentsResponse, GetMapComponentsError>>
 {
 }

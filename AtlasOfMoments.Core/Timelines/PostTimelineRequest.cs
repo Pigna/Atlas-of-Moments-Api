@@ -1,12 +1,14 @@
-﻿using System;
+﻿﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
+using FluentValidation;
 using Mediator;
 using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Timelines;
 
 [DataContract]
-public class PostTimelineRequest : IRequest<WrappedResult<PostTimelineResponse, PostTimelineError>>
+public record PostTimelineRequest : IRequest<WrappedResult<PostTimelineResponse, PostTimelineError>>
 {
     [DataMember]
     public required Guid UserId { get; set; }
@@ -20,3 +22,21 @@ public class PostTimelineRequest : IRequest<WrappedResult<PostTimelineResponse, 
     [DataMember]
     public bool IsPrimary { get; set; }
 }
+
+[SuppressMessage("Microsoft.Performance", "CA1812: Avoid uninstantiated internal classes", Justification = "Used by FluentValidation")]
+internal sealed class PostTimelineRequestValidator : AbstractValidator<PostTimelineRequest>
+{
+    public PostTimelineRequestValidator()
+    {
+        RuleFor(x => x.UserId)
+            .NotEmpty();
+
+        RuleFor(x => x.Name)
+            .NotEmpty()
+            .MaximumLength(200);
+
+        RuleFor(x => x.Description)
+            .MaximumLength(4000);
+    }
+}
+

@@ -4,7 +4,7 @@ using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Moments;
 
-public class DeleteMomentRequest : IRequest<WrappedResult<DeleteMomentResponse, DeleteMomentError>>
+public record DeleteMomentRequest : IRequest<WrappedResult<DeleteMomentResponse, DeleteMomentError>>
 {
     public required Guid Id { get; set; }
 }

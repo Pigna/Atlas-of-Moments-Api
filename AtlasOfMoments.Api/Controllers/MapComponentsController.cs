@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net.Mime;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Core.MapComponents;
@@ -10,7 +11,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace AtlasOfMoments.Api.Controllers;
 
 [ApiController]
-[Route("map-components")]
+[Route("[controller]")]
+[Consumes(MediaTypeNames.Application.Json)]
+[Produces(MediaTypeNames.Application.Json)]
 internal sealed class MapComponentsController : ControllerBase
 {
     private readonly IMediator _mediator;
@@ -25,7 +28,8 @@ internal sealed class MapComponentsController : ControllerBase
     {
         var request = new GetMapComponentsRequest();
         var result = await _mediator.Send(request, cancellationToken);
-        return result.Match<Results<Ok<GetMapComponentsResponse>, BadRequest<string>>>(success => TypedResults.Ok(success),
+        return result.Match<Results<Ok<GetMapComponentsResponse>, BadRequest<string>>>(
+            success => TypedResults.Ok(success),
             error => error switch
             {
                 GetMapComponentsError.ErrorRetrievingMapComponents => TypedResults.BadRequest(
@@ -46,7 +50,8 @@ internal sealed class MapComponentsController : ControllerBase
         };
 
         var result = await _mediator.Send(request, cancellationToken);
-        return result.Match<Results<Ok<GetMapComponentResponse>, BadRequest<string>, NotFound>>(success => TypedResults.Ok(success),
+        return result.Match<Results<Ok<GetMapComponentResponse>, BadRequest<string>, NotFound>>(
+            success => TypedResults.Ok(success),
             error => error switch
             {
                 GetMapComponentError.MapComponentNotFound => TypedResults.NotFound(),

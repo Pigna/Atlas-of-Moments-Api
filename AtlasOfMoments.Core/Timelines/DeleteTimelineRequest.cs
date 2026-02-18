@@ -4,7 +4,7 @@ using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Timelines;
 
-public class DeleteTimelineRequest : IRequest<WrappedResult<DeleteTimelineResponse, DeleteTimelineError>>
+public record DeleteTimelineRequest : IRequest<WrappedResult<DeleteTimelineResponse, DeleteTimelineError>>
 {
     public required Guid Id { get; set; }
 }
