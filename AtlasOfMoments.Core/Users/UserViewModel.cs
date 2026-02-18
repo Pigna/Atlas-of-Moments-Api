@@ -19,7 +19,7 @@ public record UserViewModel
     public string? OAuthProvider { get; set; }
 
     [DataMember]
-    public string? ProfilePictureUrl { get; set; }
+    public Uri? ProfilePictureUrl { get; set; }
 
     [DataMember]
     public required DateTime CreatedAt { get; set; }
