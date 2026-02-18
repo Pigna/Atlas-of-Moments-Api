@@ -32,9 +32,9 @@ public class DeleteMapComponentHandler : IRequestHandler<DeleteMapComponentReque
         {
             await _db.SaveChangesAsync(cancellationToken);
         }
-        catch (Exception)
+        catch (DbUpdateException)
         {
-            return (DeleteMapComponentError.ErrorDeletingMapComponent, "An error occurred while deleting the map component");
+            return (DeleteMapComponentError.ErrorDeletingMapComponent, "An database error occurred while deleting the map component");
         }
 
         return new DeleteMapComponentResponse

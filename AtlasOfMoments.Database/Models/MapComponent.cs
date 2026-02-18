@@ -90,8 +90,8 @@ internal sealed class MapComponentTypeConfiguration : IEntityTypeConfiguration<M
         builder.Property(mc => mc.MapType).HasMaxLength(100);
         builder.Property(mc => mc.NestingLevel).HasDefaultValue(0);
         builder.Property(mc => mc.MapImageUrl).HasMaxLength(500);
-        builder.Property(mc => mc.ComponentType).HasConversion<string>().HasMaxLength(50);
-        builder.Property(mc => mc.PrivacySetting).HasConversion<string>().HasMaxLength(50);
+        builder.Property(mc => mc.ComponentType).HasMaxLength(50);
+        builder.Property(mc => mc.PrivacySetting).HasMaxLength(50);
 
         const string columnTypeVarcharMax = "nvarchar(max)";
 

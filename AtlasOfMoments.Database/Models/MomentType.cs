@@ -37,6 +37,6 @@ internal sealed class MomentTypeTypeConfiguration : IEntityTypeConfiguration<Mom
         builder.HasKey(et => et.Id);
         builder.Property(et => et.Name).HasMaxLength(200);
         builder.Property(et => et.Description).HasMaxLength(1000);
-        builder.Property(et => et.Category).HasConversion<string>().HasMaxLength(50);
+        builder.Property(et => et.Category).HasMaxLength(50);
     }
 }

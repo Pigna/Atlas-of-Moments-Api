@@ -55,7 +55,7 @@ internal sealed class TimelineTypeConfiguration : IEntityTypeConfiguration<Timel
         builder.HasKey(t => t.Id);
         builder.Property(t => t.Name).HasMaxLength(200);
         builder.Property(t => t.Description).HasMaxLength(4000);
-        builder.Property(t => t.PrivacySetting).HasConversion<string>().HasMaxLength(50);
+        builder.Property(t => t.PrivacySetting).HasMaxLength(50);
 
         builder.HasOne(t => t.User)
             .WithMany(u => u.Timelines)

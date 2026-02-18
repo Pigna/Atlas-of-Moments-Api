@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
@@ -104,7 +104,7 @@ internal sealed class MomentTypeConfiguration : IEntityTypeConfiguration<Moment>
         builder.Property(e => e.Latitude).HasPrecision(9, 6);
         builder.Property(e => e.Longitude).HasPrecision(9, 6);
         builder.Property(e => e.IsOriginal).HasDefaultValue(true);
-        builder.Property(e => e.PrivacySetting).HasConversion<string>().HasMaxLength(50);
+        builder.Property(e => e.PrivacySetting).HasMaxLength(50);
 
         builder.HasIndex(e => e.CreatedByUserId);
         builder.HasIndex(e => e.MomentTypeId);

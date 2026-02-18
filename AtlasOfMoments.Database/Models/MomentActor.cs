@@ -46,8 +46,8 @@ internal sealed class MomentActorTypeConfiguration : IEntityTypeConfiguration<Mo
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.HasKey(ea => ea.Id);
-        builder.Property(ea => ea.Role).HasConversion<string>().HasMaxLength(50);
-        builder.Property(ea => ea.AttendanceStatus).HasConversion<string>().HasMaxLength(50);
+        builder.Property(ea => ea.Role).HasMaxLength(50);
+        builder.Property(ea => ea.AttendanceStatus).HasMaxLength(50);
 
         builder.HasIndex(ea => new
                 {

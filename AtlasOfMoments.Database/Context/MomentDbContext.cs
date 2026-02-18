@@ -33,6 +33,15 @@ public class MomentDbContext(DbContextOptions<MomentDbContext> options) : DbCont
 
     public DbSet<Tag> Tags { get; set; }
 
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        ArgumentNullException.ThrowIfNull(configurationBuilder);
+
+        // Configure all enums to be stored as strings in the database
+        configurationBuilder.Properties<Enum>()
+            .HaveConversion<string>();
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         ArgumentNullException.ThrowIfNull(modelBuilder);
