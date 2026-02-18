@@ -6,35 +6,35 @@ namespace AtlasOfMoments.Database.Enums;
 public enum MapComponentType
 {
     [EnumMember]
-    World = 0,
+    World,
 
     [EnumMember]
-    Continent = 1,
+    Continent,
 
     [EnumMember]
-    Country = 2,
+    Country,
 
     [EnumMember]
-    Province = 3,
+    Province,
 
     [EnumMember]
-    City = 4,
+    City,
 
     [EnumMember]
-    Neighborhood = 5,
+    Neighborhood,
 
     [EnumMember]
-    Location = 6,
+    Location,
 
     [EnumMember]
-    Building = 7,
+    Building,
 
     [EnumMember]
-    Floor = 8,
+    Floor,
 
     [EnumMember]
-    Room = 9,
+    Room,
 
     [EnumMember]
-    Custom = 10
+    Custom
 }

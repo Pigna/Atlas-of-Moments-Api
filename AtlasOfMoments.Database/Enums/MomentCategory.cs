@@ -6,20 +6,20 @@ namespace AtlasOfMoments.Database.Enums;
 public enum MomentCategory
 {
     [EnumMember]
-    PersonalActivities = 0,
+    PersonalActivities,
 
     [EnumMember]
-    SocialMoments = 1,
+    SocialMoments,
 
     [EnumMember]
-    LifeMilestones = 2,
+    LifeMilestones,
 
     [EnumMember]
-    LocationBased = 3,
+    LocationBased,
 
     [EnumMember]
-    PublicMoments = 4,
+    PublicMoments,
 
     [EnumMember]
-    CollaborativeMoments = 5
+    CollaborativeMoments
 }

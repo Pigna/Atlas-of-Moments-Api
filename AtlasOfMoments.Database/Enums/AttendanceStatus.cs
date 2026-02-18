@@ -6,14 +6,14 @@ namespace AtlasOfMoments.Database.Enums;
 public enum AttendanceStatus
 {
     [EnumMember]
-    Invited = 0,
+    Invited,
 
     [EnumMember]
-    Attending = 1,
+    Attending,
 
     [EnumMember]
-    Maybe = 2,
+    Maybe,
 
     [EnumMember]
-    NotAttending = 3
+    NotAttending
 }

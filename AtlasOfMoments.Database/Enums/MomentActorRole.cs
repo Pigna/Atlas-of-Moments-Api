@@ -6,14 +6,14 @@ namespace AtlasOfMoments.Database.Enums;
 public enum MomentActorRole
 {
     [EnumMember]
-    Participant = 0,
+    Participant,
 
     [EnumMember]
-    Organizer = 1,
+    Organizer,
 
     [EnumMember]
-    Host = 2,
+    Host,
 
     [EnumMember]
-    Guest = 3
+    Guest
 }
