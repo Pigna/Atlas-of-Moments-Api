@@ -9,6 +9,7 @@ internal static class HostExtensions
 {
     public static void ConfigureApiHost(this IHostBuilder host)
     {
+        //TODO: Telemetry, Health Checks, etc.
         host.ConfigureHostOptions(options => options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore);
         host.UseDefaultServiceProvider(options =>
             {

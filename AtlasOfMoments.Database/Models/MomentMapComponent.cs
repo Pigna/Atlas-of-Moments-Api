@@ -1,36 +1,26 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
-[DataContract]
 public class MomentMapComponent
 {
-    [DataMember]
     public Guid Id { get; set; }
 
-    [DataMember]
     public Guid MomentId { get; set; }
 
-    [DataMember]
     public Guid MapComponentId { get; set; }
 
-    [DataMember]
     public decimal? CoordinateX { get; set; }
 
-    [DataMember]
     public decimal? CoordinateY { get; set; }
 
-    [DataMember]
     public DateTime AddedAt { get; set; }
 
-    [DataMember]
     public Moment? Moment { get; set; }
 
-    [DataMember]
     public MapComponent? MapComponent { get; set; }
 }
 

@@ -1,52 +1,37 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
-[DataContract]
 public class Actor
 {
-    [DataMember]
     public Guid Id { get; set; }
 
-    [DataMember]
     public Guid? UserId { get; set; }
 
-    [DataMember]
     public Guid? MapComponentId { get; set; }
 
-    [DataMember]
     public required string Name { get; set; }
 
-    [DataMember]
     public string? Email { get; set; }
 
-    [DataMember]
     public string? PhoneNumber { get; set; }
 
-    [DataMember]
     public string? ProfilePictureUrl { get; set; }
 
-    [DataMember]
     public string? Notes { get; set; }
 
-    [DataMember]
     public DateTime CreatedAt { get; set; }
 
-    [DataMember]
     public DateTime UpdatedAt { get; set; }
 
-    [DataMember]
     public User? User { get; set; }
 
-    [DataMember]
     public MapComponent? MapComponent { get; set; }
 
-    [DataMember]
     public ICollection<MomentActor> MomentActors { get; set; } = [];
 }
 

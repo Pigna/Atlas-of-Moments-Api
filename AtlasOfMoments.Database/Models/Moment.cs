@@ -1,90 +1,64 @@
-﻿﻿using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.Serialization;
 using AtlasOfMoments.Database.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
-[DataContract]
 public class Moment
 {
-    [DataMember]
     public Guid Id { get; set; }
 
     // Required fields
-    [DataMember]
     public required string Title { get; set; }
 
-    [DataMember]
     public DateTime DateTime { get; set; }
 
     // Optional fields
-    [DataMember]
     public string? LocationName { get; set; }
 
-    [DataMember]
     public string? Description { get; set; }
 
-    [DataMember]
     public DateTime? EndDateTime { get; set; }
 
-    [DataMember]
     public decimal? Latitude { get; set; }
 
-    [DataMember]
     public decimal? Longitude { get; set; }
 
-    [DataMember]
     public PrivacySetting PrivacySetting { get; set; } = PrivacySetting.Private;
 
-    [DataMember]
     public string? PersonalHighlights { get; set; }
 
-    [DataMember]
     public bool IsOriginal { get; set; } = true;
 
     // System fields
-    [DataMember]
     public Guid CreatedByUserId { get; set; }
 
-    [DataMember]
     public Guid? MomentTypeId { get; set; }
 
-    [DataMember]
     public Guid? OriginalMomentId { get; set; }
 
-    [DataMember]
     public DateTime CreatedAt { get; set; }
 
-    [DataMember]
     public DateTime UpdatedAt { get; set; }
 
     // Navigation properties
-    [DataMember]
     public User? CreatedByUser { get; set; }
 
-    [DataMember]
     public MomentType? MomentType { get; set; }
 
-    [DataMember]
     public Moment? OriginalMoment { get; set; }
 
-    [DataMember]
     public ICollection<MomentImage> Images { get; set; } = [];
 
-    [DataMember]
     public ICollection<MomentTag> MomentTags { get; set; } = [];
 
-    [DataMember]
     public ICollection<MomentActor> MomentActors { get; set; } = [];
 
-    [DataMember]
     public ICollection<TimelineMoment> TimelineMoments { get; set; } = [];
 
-    [DataMember]
     public ICollection<MomentMapComponent> MomentMapComponents { get; set; } = [];
 }
 

@@ -24,7 +24,12 @@ internal static class ServiceCollectionExtensions
 
         // services.AddRouteKebaberizer();
         //Fluent validation
+        //Telementry
         services.AddOpenApi();
+        //Sieve?
+        //Custom RFC results?
+
+        //Add custom rfc results to OpenApi
 
         services.AddControllers()
             .AddControllersAsServices()
@@ -35,6 +40,7 @@ internal static class ServiceCollectionExtensions
                 }
             );
 
+        // Add Health check
         services.AddDependencies(configuration);
     }
 

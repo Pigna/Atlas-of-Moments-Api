@@ -23,6 +23,12 @@ internal sealed class MomentsController : ControllerBase
         _mediator = mediator;
     }
 
+    /// <summary>
+    /// Gets all moments.
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns>List of <see cref="MomentViewModel"/></returns>
+    /// <br/><br/><see cref="GetMomentsHandler"/>
     [HttpGet]
     public async Task<Results<Ok<GetMomentsResponse>, BadRequest<string>>> GetAllAsync(CancellationToken cancellationToken)
     {
@@ -38,6 +44,13 @@ internal sealed class MomentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Gets a specific moment by ID.
+    /// </summary>
+    /// <param name="id">The unique identifier of the moment</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The <see cref="MomentViewModel"/> with the specified ID</returns>
+    /// <br/><br/><see cref="GetMomentHandler"/>
     [HttpGet("{id:guid}")]
     public async Task<Results<Ok<GetMomentResponse>, BadRequest<string>, NotFound>> GetAsync(Guid id, CancellationToken cancellationToken)
     {
@@ -58,6 +71,13 @@ internal sealed class MomentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Creates a new moment.
+    /// </summary>
+    /// <param name="request">The moment data to create</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The newly created <see cref="MomentViewModel"/></returns>
+    /// <br/><br/><see cref="PostMomentHandler"/>
     [HttpPost]
     public async Task<Results<Created<PostMomentResponse>, BadRequest<string>>> CreateAsync([FromBody] PostMomentRequest request,
         CancellationToken cancellationToken)
@@ -75,6 +95,14 @@ internal sealed class MomentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Updates an existing moment.
+    /// </summary>
+    /// <param name="id">The unique identifier of the moment to update</param>
+    /// <param name="request">The updated moment data</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The updated <see cref="MomentViewModel"/></returns>
+    /// <br/><br/><see cref="PutMomentHandler"/>
     [HttpPut("{id:guid}")]
     public async Task<Results<Ok<PutMomentResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id,
         [FromBody] PutMomentRequest request,
@@ -98,6 +126,13 @@ internal sealed class MomentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Deletes a moment.
+    /// </summary>
+    /// <param name="id">The unique identifier of the moment to delete</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>No content on successful deletion</returns>
+    /// <br/><br/><see cref="DeleteMomentHandler"/>
     [HttpDelete("{id:guid}")]
     public async Task<Results<NoContent, BadRequest<string>, NotFound>> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {

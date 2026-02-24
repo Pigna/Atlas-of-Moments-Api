@@ -1,47 +1,34 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.Serialization;
 using AtlasOfMoments.Database.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
-[DataContract]
 public class Timeline
 {
-    [DataMember]
     public Guid Id { get; set; }
 
-    [DataMember]
     public Guid UserId { get; set; }
 
-    [DataMember]
     public required string Name { get; set; }
 
-    [DataMember]
     public string? Description { get; set; }
 
-    [DataMember]
     public bool IsPrimary { get; set; }
 
-    [DataMember]
     public PrivacySetting PrivacySetting { get; set; } = PrivacySetting.Private;
 
-    [DataMember]
     public DateTime CreatedAt { get; set; }
 
-    [DataMember]
     public DateTime UpdatedAt { get; set; }
 
-    [DataMember]
     public User? User { get; set; }
 
-    [DataMember]
     public ICollection<TimelineMoment> TimelineMoments { get; set; } = [];
 
-    [DataMember]
     public ICollection<TimelineMapComponent> TimelineMapComponents { get; set; } = [];
 }
 

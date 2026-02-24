@@ -1,36 +1,26 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
-[DataContract]
 public class TimelineMapComponent
 {
-    [DataMember]
     public Guid Id { get; set; }
 
-    [DataMember]
     public Guid TimelineId { get; set; }
 
-    [DataMember]
     public Guid MapComponentId { get; set; }
 
-    [DataMember]
     public string? DisplaySettings { get; set; }
 
-    [DataMember]
     public bool IsDefaultMap { get; set; }
 
-    [DataMember]
     public DateTime AddedAt { get; set; }
 
-    [DataMember]
     public Timeline? Timeline { get; set; }
 
-    [DataMember]
     public MapComponent? MapComponent { get; set; }
 }
 

@@ -1,33 +1,24 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
-[DataContract]
 public class MomentImage
 {
-    [DataMember]
     public Guid Id { get; set; }
 
-    [DataMember]
     public Guid MomentId { get; set; }
 
-    [DataMember]
     public required Uri ImageUrl { get; set; }
 
-    [DataMember]
     public string? Caption { get; set; }
 
-    [DataMember]
     public int DisplayOrder { get; set; }
 
-    [DataMember]
     public DateTime UploadedAt { get; set; }
 
-    [DataMember]
     public Moment? Moment { get; set; }
 }
 

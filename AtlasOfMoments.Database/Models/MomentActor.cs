@@ -1,40 +1,29 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.Serialization;
 using AtlasOfMoments.Database.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AtlasOfMoments.Database.Models;
 
-[DataContract]
 public class MomentActor
 {
-    [DataMember]
     public Guid Id { get; set; }
 
-    [DataMember]
     public Guid MomentId { get; set; }
 
-    [DataMember]
     public Guid ActorId { get; set; }
 
-    [DataMember]
     public MomentActorRole Role { get; set; }
 
-    [DataMember]
     public AttendanceStatus AttendanceStatus { get; set; }
 
-    [DataMember]
     public DateTime AddedAt { get; set; }
 
-    [DataMember]
     public DateTime UpdatedAt { get; set; }
 
-    [DataMember]
     public Moment? Moment { get; set; }
 
-    [DataMember]
     public Actor? Actor { get; set; }
 }
 

@@ -2,6 +2,7 @@
 
     <PropertyGroup>
         <RootNamespace>AtlasOfMoments.Api</RootNamespace>
+        <UserSecretId>atlas-of-moments-api</UserSecretId>
     </PropertyGroup>
 
     <ItemGroup>

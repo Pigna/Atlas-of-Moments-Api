@@ -23,6 +23,12 @@ internal sealed class TimelinesController : ControllerBase
         _mediator = mediator;
     }
 
+    /// <summary>
+    /// Gets all timelines.
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns>List of <see cref="TimelineViewModel"/></returns>
+    /// <br/><br/><see cref="GetTimelinesHandler"/>
     [HttpGet]
     public async Task<Results<Ok<GetTimelinesResponse>, BadRequest<string>>> GetAllAsync(CancellationToken cancellationToken)
     {
@@ -37,6 +43,13 @@ internal sealed class TimelinesController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Gets a specific timeline by ID.
+    /// </summary>
+    /// <param name="id">The unique identifier of the timeline</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The <see cref="TimelineViewModel"/> with the specified ID</returns>
+    /// <br/><br/><see cref="GetTimelineHandler"/>
     [HttpGet("{id:guid}")]
     public async Task<Results<Ok<GetTimelineResponse>, BadRequest<string>, NotFound>> GetAsync(Guid id, CancellationToken cancellationToken)
     {
@@ -56,6 +69,13 @@ internal sealed class TimelinesController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Creates a new timeline.
+    /// </summary>
+    /// <param name="request">The timeline data to create</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The newly created <see cref="TimelineViewModel"/></returns>
+    /// <br/><br/><see cref="PostTimelineHandler"/>
     [HttpPost]
     public async Task<Results<Created<PostTimelineResponse>, BadRequest<string>>> CreateAsync([FromBody] PostTimelineRequest request,
         CancellationToken cancellationToken)
@@ -73,6 +93,14 @@ internal sealed class TimelinesController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Updates an existing timeline.
+    /// </summary>
+    /// <param name="id">The unique identifier of the timeline to update</param>
+    /// <param name="request">The updated timeline data</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The updated <see cref="TimelineViewModel"/></returns>
+    /// <br/><br/><see cref="PutTimelineHandler"/>
     [HttpPut("{id:guid}")]
     public async Task<Results<Ok<PutTimelineResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id,
         [FromBody] PutTimelineRequest request,
@@ -95,6 +123,13 @@ internal sealed class TimelinesController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Deletes a timeline.
+    /// </summary>
+    /// <param name="id">The unique identifier of the timeline to delete</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>No content on successful deletion</returns>
+    /// <br/><br/><see cref="DeleteTimelineHandler"/>
     [HttpDelete("{id:guid}")]
     public async Task<Results<NoContent, BadRequest<string>, NotFound>> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {

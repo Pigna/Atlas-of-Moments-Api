@@ -23,6 +23,12 @@ internal sealed class MapComponentsController : ControllerBase
         _mediator = mediator;
     }
 
+    /// <summary>
+    /// Gets all map components.
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns>List of <see cref="MapComponentViewModel"/></returns>
+    /// <br/><br/><see cref="GetMapComponentsHandler"/>
     [HttpGet]
     public async Task<Results<Ok<GetMapComponentsResponse>, BadRequest<string>>> GetAllAsync(CancellationToken cancellationToken)
     {
@@ -40,6 +46,13 @@ internal sealed class MapComponentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Gets a specific map component by ID.
+    /// </summary>
+    /// <param name="id">The unique identifier of the map component</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The <see cref="MapComponentViewModel"/> with the specified ID</returns>
+    /// <br/><br/><see cref="GetMapComponentHandler"/>
     [HttpGet("{id:guid}")]
     public async Task<Results<Ok<GetMapComponentResponse>, BadRequest<string>, NotFound>> GetAsync(Guid id,
         CancellationToken cancellationToken)
@@ -61,6 +74,13 @@ internal sealed class MapComponentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Creates a new map component.
+    /// </summary>
+    /// <param name="request">The map component data to create</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The newly created <see cref="MapComponentViewModel"/></returns>
+    /// <br/><br/><see cref="PostMapComponentHandler"/>
     [HttpPost]
     public async Task<Results<Created<PostMapComponentResponse>, BadRequest<string>>> CreateAsync(
         [FromBody] PostMapComponentRequest request,
@@ -81,6 +101,14 @@ internal sealed class MapComponentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Updates an existing map component.
+    /// </summary>
+    /// <param name="id">The unique identifier of the map component to update</param>
+    /// <param name="request">The updated map component data</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The updated <see cref="MapComponentViewModel"/></returns>
+    /// <br/><br/><see cref="PutMapComponentHandler"/>
     [HttpPut("{id:guid}")]
     public async Task<Results<Ok<PutMapComponentResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id,
         [FromBody] PutMapComponentRequest request,
@@ -105,6 +133,13 @@ internal sealed class MapComponentsController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Deletes a map component.
+    /// </summary>
+    /// <param name="id">The unique identifier of the map component to delete</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>No content on successful deletion</returns>
+    /// <br/><br/><see cref="DeleteMapComponentHandler"/>
     [HttpDelete("{id:guid}")]
     public async Task<Results<NoContent, BadRequest<string>, NotFound>> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {

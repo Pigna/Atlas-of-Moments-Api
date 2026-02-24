@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using AtlasOfMoments.Database.ApplicationExtensions;
 using Microsoft.AspNetCore.Builder;
 using Scalar.AspNetCore;
 
@@ -14,6 +15,8 @@ internal static class WebApplicationExtensions
 
         app.UseAuthentication();
         app.UseAuthorization();
+
+        app.MigrateDatabase();
 
         //TODO: Add check for environment and only use in development
         app.MapOpenApi();

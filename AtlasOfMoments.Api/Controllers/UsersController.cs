@@ -7,7 +7,6 @@ using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Formatters;
 
 namespace AtlasOfMoments.Api.Controllers;
 
@@ -24,6 +23,12 @@ internal sealed class UsersController : ControllerBase
         _mediator = mediator;
     }
 
+    /// <summary>
+    /// Gets all users.
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns>List of <see cref="UserViewModel"/></returns>
+    /// <br/><br/><see cref="GetUsersHandler"/>
     [HttpGet]
     public async Task<Results<Ok<GetUsersResponse>, BadRequest<string>>> GetAllAsync(CancellationToken cancellationToken)
     {
@@ -38,6 +43,13 @@ internal sealed class UsersController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Gets a specific user by ID.
+    /// </summary>
+    /// <param name="id">The unique identifier of the user</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The <see cref="UserViewModel"/> with the specified ID</returns>
+    /// <br/><br/><see cref="GetUserHandler"/>
     [HttpGet("{id:guid}")]
     public async Task<Results<Ok<GetUserResponse>, BadRequest<string>, NotFound>> GetAsync(Guid id, CancellationToken cancellationToken)
     {
@@ -57,6 +69,13 @@ internal sealed class UsersController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Creates a new user.
+    /// </summary>
+    /// <param name="request">The user data to create</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The newly created <see cref="UserViewModel"/></returns>
+    /// <br/><br/><see cref="PostUserHandler"/>
     [HttpPost]
     public async Task<Results<Created<PostUserResponse>, BadRequest<string>>> CreateAsync([FromBody] PostUserRequest request,
         CancellationToken cancellationToken)
@@ -74,6 +93,14 @@ internal sealed class UsersController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Updates an existing user.
+    /// </summary>
+    /// <param name="id">The unique identifier of the user to update</param>
+    /// <param name="request">The updated user data</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The updated <see cref="UserViewModel"/></returns>
+    /// <br/><br/><see cref="PutUserHandler"/>
     [HttpPut("{id:guid}")]
     public async Task<Results<Ok<PutUserResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id, [FromBody] PutUserRequest request,
         CancellationToken cancellationToken)
@@ -96,6 +123,13 @@ internal sealed class UsersController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Deletes a user.
+    /// </summary>
+    /// <param name="id">The unique identifier of the user to delete</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>No content on successful deletion</returns>
+    /// <br/><br/><see cref="DeleteUserHandler"/>
     [HttpDelete("{id:guid}")]
     public async Task<Results<NoContent, BadRequest<string>, NotFound>> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
