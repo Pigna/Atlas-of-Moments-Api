@@ -33,6 +33,8 @@ public class Actor
     public MapComponent? MapComponent { get; set; }
 
     public ICollection<MomentActor> MomentActors { get; set; } = [];
+
+    public ICollection<MomentImageActor> MomentImageActors { get; set; } = [];
 }
 
 [SuppressMessage("Microsoft.Performance", "CA1812: Avoid uninstantiated internal classes", Justification = "Used by EF Core")]

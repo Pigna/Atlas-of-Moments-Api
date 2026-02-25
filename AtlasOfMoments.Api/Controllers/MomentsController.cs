@@ -45,6 +45,36 @@ internal sealed class MomentsController : ControllerBase
     }
 
     /// <summary>
+    /// Gets all moments for a specific timeline.
+    /// </summary>
+    /// <param name="timelineId">The unique identifier of the timeline</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>List of <see cref="MomentViewModel"/> for the timeline</returns>
+    /// <br/><br/><see cref="GetMomentsByTimelineHandler"/>
+    [HttpGet("timeline/{timelineId:guid}")]
+    public async Task<Results<Ok<GetMomentsByTimelineResponse>, BadRequest<string>, NotFound>> GetByTimelineAsync(
+        Guid timelineId,
+        CancellationToken cancellationToken)
+    {
+        var request = new GetMomentsByTimelineRequest
+        {
+            TimelineId = timelineId
+        };
+
+        var result = await _mediator.Send(request, cancellationToken).ConfigureAwait(false);
+
+        return result.Match<Results<Ok<GetMomentsByTimelineResponse>, BadRequest<string>, NotFound>>(
+            success => TypedResults.Ok(success),
+            error => error switch
+            {
+                GetMomentsByTimelineError.TimelineNotFound => TypedResults.NotFound(),
+                GetMomentsByTimelineError.ErrorRetrievingMoments => TypedResults.BadRequest("An error occurred while processing the request."),
+                var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
+            }
+        );
+    }
+
+    /// <summary>
     /// Gets a specific moment by ID.
     /// </summary>
     /// <param name="id">The unique identifier of the moment</param>
@@ -90,6 +120,12 @@ internal sealed class MomentsController : ControllerBase
             {
                 PostMomentError.TitleRequired => TypedResults.BadRequest("Title is required."),
                 PostMomentError.ErrorSavingMoment => TypedResults.BadRequest("An error occurred while creating the moment."),
+                PostMomentError.TimelineNotFound => TypedResults.BadRequest("Timeline not found."),
+                PostMomentError.TimelineAccessDenied => TypedResults.BadRequest("Access denied to timeline."),
+                PostMomentError.ActorNotFound => TypedResults.BadRequest("One or more actors not found."),
+                PostMomentError.TagNotFound => TypedResults.BadRequest("One or more tags not found."),
+                PostMomentError.MomentTypeNotFound => TypedResults.BadRequest("Moment type not found."),
+                PostMomentError.InvalidMediaType => TypedResults.BadRequest("Invalid media type."),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -121,6 +157,10 @@ internal sealed class MomentsController : ControllerBase
                 PutMomentError.MomentNotFound => TypedResults.NotFound(),
                 PutMomentError.TitleRequired => TypedResults.BadRequest("Title is required."),
                 PutMomentError.ErrorUpdatingMoment => TypedResults.BadRequest("An error occurred while updating the moment."),
+                PutMomentError.ActorNotFound => TypedResults.BadRequest("One or more actors not found."),
+                PutMomentError.TagNotFound => TypedResults.BadRequest("One or more tags not found."),
+                PutMomentError.MomentTypeNotFound => TypedResults.BadRequest("Moment type not found."),
+                PutMomentError.InvalidMediaType => TypedResults.BadRequest("Invalid media type."),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );

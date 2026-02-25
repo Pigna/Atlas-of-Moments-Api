@@ -11,17 +11,17 @@ namespace AtlasOfMoments.Core.Users;
 
 public class GetUsersHandler : IRequestHandler<GetUsersRequest, WrappedResult<GetUsersResponse, GetUsersError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public GetUsersHandler(MomentDbContext db)
+    public GetUsersHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<GetUsersResponse, GetUsersError>> Handle(GetUsersRequest request,
         CancellationToken cancellationToken)
     {
-        var users = await _db.Users.AsNoTracking().ToListAsync(cancellationToken);
+        var users = await _dbContext.Users.AsNoTracking().ToListAsync(cancellationToken);
 
         var userViewModels = new Collection<UserViewModel>(users.ConvertAll(UserToViewModel));
 

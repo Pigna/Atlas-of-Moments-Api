@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Database.Context;
@@ -10,11 +10,11 @@ namespace AtlasOfMoments.Core.Timelines;
 
 public class PutTimelineHandler : IRequestHandler<PutTimelineRequest, WrappedResult<PutTimelineResponse, PutTimelineError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public PutTimelineHandler(MomentDbContext db)
+    public PutTimelineHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<PutTimelineResponse, PutTimelineError>> Handle(PutTimelineRequest request,
@@ -25,7 +25,7 @@ public class PutTimelineHandler : IRequestHandler<PutTimelineRequest, WrappedRes
             return (PutTimelineError.NameRequired, "Name is required");
         }
 
-        var timeline = await _db.Timelines.FirstOrDefaultAsync(t => t.Id == request.Id, cancellationToken);
+        var timeline = await _dbContext.Timelines.FirstOrDefaultAsync(t => t.Id == request.Id, cancellationToken);
         if (timeline == null)
         {
             return (PutTimelineError.TimelineNotFound, "Timeline not found");
@@ -37,7 +37,7 @@ public class PutTimelineHandler : IRequestHandler<PutTimelineRequest, WrappedRes
         timeline.UpdatedAt = DateTime.UtcNow;
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

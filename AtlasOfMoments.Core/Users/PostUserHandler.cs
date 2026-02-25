@@ -10,11 +10,11 @@ namespace AtlasOfMoments.Core.Users;
 
 public class PostUserHandler : IRequestHandler<PostUserRequest, WrappedResult<PostUserResponse, PostUserError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public PostUserHandler(MomentDbContext db)
+    public PostUserHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<PostUserResponse, PostUserError>> Handle(PostUserRequest request,
@@ -42,11 +42,11 @@ public class PostUserHandler : IRequestHandler<PostUserRequest, WrappedResult<Po
             UpdatedAt = DateTime.UtcNow
         };
 
-        _db.Users.Add(user);
+        _dbContext.Users.Add(user);
 
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

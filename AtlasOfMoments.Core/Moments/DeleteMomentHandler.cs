@@ -10,18 +10,18 @@ namespace AtlasOfMoments.Core.Moments;
 
 public class DeleteMomentHandler : IRequestHandler<DeleteMomentRequest, WrappedResult<DeleteMomentResponse, DeleteMomentError>>
 {
-    private readonly MomentDbContext _momentDatabaseContext;
+    private readonly MomentDbContext _dbContext;
 
-    public DeleteMomentHandler(MomentDbContext momentDatabaseContext)
+    public DeleteMomentHandler(MomentDbContext dbContext)
     {
-        _momentDatabaseContext = momentDatabaseContext;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<DeleteMomentResponse, DeleteMomentError>> Handle(DeleteMomentRequest request,
         CancellationToken cancellationToken)
     {
         // Get existing moment (entity stored in Moments DbSet)
-        var momentEntity = await _momentDatabaseContext.Moments
+        var momentEntity = await _dbContext.Moments
             .FirstOrDefaultAsync(e => e.Id == request.Id, cancellationToken);
 
         if (momentEntity == null)
@@ -30,12 +30,12 @@ public class DeleteMomentHandler : IRequestHandler<DeleteMomentRequest, WrappedR
         }
 
         // Remove moment
-        _momentDatabaseContext.Moments.Remove(momentEntity);
+        _dbContext.Moments.Remove(momentEntity);
 
         // Save changes
         try
         {
-            await _momentDatabaseContext.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

@@ -3,12 +3,12 @@
     <Project Path="AtlasOfMoments.Core/AtlasOfMoments.Core.csproj"/>
     <Project Path="AtlasOfMoments.Database/AtlasOfMoments.Database.csproj"/>
     <Project Path="ResultWrapper/ResultWrapper.csproj"/>
-    <Folder Name="/SolutionItems">
-        <File Path=".editorconfig"/>
-        <File Path=".gitignore"/>
-        <File Path=".gitlab-ci-yml"/>
-        <File Path="Directory.Build.props"/>
-        <File Path="Directory.Packages.props"/>
-        <File Path="README.md"/>
-    </Folder>
+<!--    <Folder Name="/SolutionItems">-->
+<!--        <File Path=".editorconfig"/>-->
+<!--        <File Path=".gitignore"/>-->
+<!--        <File Path=".gitlab-ci-yml"/>-->
+<!--        <File Path="Directory.Build.props"/>-->
+<!--        <File Path="Directory.Packages.props"/>-->
+<!--        <File Path="README.md"/>-->
+<!--    </Folder>-->
 </Solution>

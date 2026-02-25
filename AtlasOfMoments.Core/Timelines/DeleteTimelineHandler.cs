@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Database.Context;
@@ -10,26 +10,26 @@ namespace AtlasOfMoments.Core.Timelines;
 
 public class DeleteTimelineHandler : IRequestHandler<DeleteTimelineRequest, WrappedResult<DeleteTimelineResponse, DeleteTimelineError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public DeleteTimelineHandler(MomentDbContext db)
+    public DeleteTimelineHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<DeleteTimelineResponse, DeleteTimelineError>> Handle(DeleteTimelineRequest request,
         CancellationToken cancellationToken)
     {
-        var timeline = await _db.Timelines.FirstOrDefaultAsync(t => t.Id == request.Id, cancellationToken);
+        var timeline = await _dbContext.Timelines.FirstOrDefaultAsync(t => t.Id == request.Id, cancellationToken);
         if (timeline == null)
         {
             return (DeleteTimelineError.TimelineNotFound, "Timeline not found");
         }
 
-        _db.Timelines.Remove(timeline);
+        _dbContext.Timelines.Remove(timeline);
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

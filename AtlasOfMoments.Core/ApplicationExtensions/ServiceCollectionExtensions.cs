@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using AtlasOfMoments.Core.Services;
 using AtlasOfMoments.Core.Users;
 using AtlasOfMoments.Database.ApplicationExtensions;
 using AtlasOfMoments.Database.Context;
@@ -17,6 +18,10 @@ public static class ServiceCollectionExtensions
 
         // Register FluentValidation validators from the Core assembly
         services.AddValidatorsFromAssemblyContaining<PostUserRequest>();
+
+        // Register services
+        services.AddScoped<IActorService, ActorService>();
+        services.AddScoped<ITagService, TagService>();
 
         services.AddDependencies(configuration);
     }

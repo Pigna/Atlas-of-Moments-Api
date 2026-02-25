@@ -1,0 +1,77 @@
+using System;
+using System.Net.Mime;
+using System.Threading;
+using System.Threading.Tasks;
+using AtlasOfMoments.Core.Media;
+using Mediator;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AtlasOfMoments.Api.Controllers;
+
+[ApiController]
+[Route("[controller]")]
+[Consumes(MediaTypeNames.Application.Json)]
+[Produces(MediaTypeNames.Application.Json)]
+internal sealed class MediaController : ControllerBase
+{
+    private readonly IMediator _mediator;
+
+    public MediaController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    /// <summary>
+    /// Uploads media (image or video).
+    /// </summary>
+    /// <param name="userId">The user ID uploading the media</param>
+    /// <param name="file">The media file to upload</param>
+    /// <param name="cancellationToken"></param>
+    /// <returns>The uploaded media URL and type</returns>
+    /// <br/><br/><see cref="UploadMediaHandler"/>
+    [HttpPost("upload")]
+    [Consumes("multipart/form-data")]
+    public async Task<Results<Ok<UploadMediaResponse>, BadRequest<string>>> UploadAsync(
+        [FromForm] Guid userId,
+        [FromForm] IFormFile file,
+        CancellationToken cancellationToken)
+    {
+        if (file == null || file.Length == 0)
+        {
+            return TypedResults.BadRequest("File is required.");
+        }
+
+        // Read file content
+        byte[] fileContent;
+        await using (var memoryStream = new System.IO.MemoryStream())
+        {
+            await file.CopyToAsync(memoryStream, cancellationToken).ConfigureAwait(false);
+            fileContent = memoryStream.ToArray();
+        }
+
+        var request = new UploadMediaRequest
+        {
+            UserId = userId,
+            FileName = file.FileName,
+            ContentType = file.ContentType,
+            FileContent = fileContent
+        };
+
+        var result = await _mediator.Send(request, cancellationToken).ConfigureAwait(false);
+
+        return result.Match<Results<Ok<UploadMediaResponse>, BadRequest<string>>>(
+            success => TypedResults.Ok(success),
+            error => error switch
+            {
+                UploadMediaError.InvalidFileType => TypedResults.BadRequest("Invalid file type. Only images and videos are allowed."),
+                UploadMediaError.FileTooLarge => TypedResults.BadRequest("File size exceeds the maximum allowed size."),
+                UploadMediaError.UploadFailed => TypedResults.BadRequest("Failed to upload file."),
+                UploadMediaError.UserNotFound => TypedResults.BadRequest("User not found."),
+                var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
+            }
+        );
+    }
+}
+

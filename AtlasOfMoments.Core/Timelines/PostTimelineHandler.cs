@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Database.Context;
@@ -10,11 +10,11 @@ namespace AtlasOfMoments.Core.Timelines;
 
 public class PostTimelineHandler : IRequestHandler<PostTimelineRequest, WrappedResult<PostTimelineResponse, PostTimelineError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public PostTimelineHandler(MomentDbContext db)
+    public PostTimelineHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<PostTimelineResponse, PostTimelineError>> Handle(PostTimelineRequest request,
@@ -41,10 +41,10 @@ public class PostTimelineHandler : IRequestHandler<PostTimelineRequest, WrappedR
             UpdatedAt = DateTime.UtcNow
         };
 
-        _db.Timelines.Add(timeline);
+        _dbContext.Timelines.Add(timeline);
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

@@ -10,26 +10,26 @@ namespace AtlasOfMoments.Core.Users;
 
 public class DeleteUserHandler : IRequestHandler<DeleteUserRequest, WrappedResult<DeleteUserResponse, DeleteUserError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public DeleteUserHandler(MomentDbContext db)
+    public DeleteUserHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<DeleteUserResponse, DeleteUserError>> Handle(DeleteUserRequest request,
         CancellationToken cancellationToken)
     {
-        var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == request.Id, cancellationToken);
+        var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == request.Id, cancellationToken);
         if (user == null)
         {
             return (DeleteUserError.UserNotFound, "User not found");
         }
 
-        _db.Users.Remove(user);
+        _dbContext.Users.Remove(user);
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

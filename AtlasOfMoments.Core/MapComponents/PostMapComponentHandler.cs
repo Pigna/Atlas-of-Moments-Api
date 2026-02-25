@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Database.Context;
@@ -11,11 +11,11 @@ namespace AtlasOfMoments.Core.MapComponents;
 public class PostMapComponentHandler : IRequestHandler<PostMapComponentRequest,
     WrappedResult<PostMapComponentResponse, PostMapComponentError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public PostMapComponentHandler(MomentDbContext db)
+    public PostMapComponentHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<PostMapComponentResponse, PostMapComponentError>> Handle(PostMapComponentRequest request,
@@ -43,10 +43,10 @@ public class PostMapComponentHandler : IRequestHandler<PostMapComponentRequest,
             UpdatedAt = DateTime.UtcNow
         };
 
-        _db.MapComponents.Add(mapComponent);
+        _dbContext.MapComponents.Add(mapComponent);
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

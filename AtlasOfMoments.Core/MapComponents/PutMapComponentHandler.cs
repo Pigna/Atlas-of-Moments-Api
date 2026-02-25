@@ -10,11 +10,11 @@ namespace AtlasOfMoments.Core.MapComponents;
 
 public class PutMapComponentHandler : IRequestHandler<PutMapComponentRequest, WrappedResult<PutMapComponentResponse, PutMapComponentError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public PutMapComponentHandler(MomentDbContext db)
+    public PutMapComponentHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<PutMapComponentResponse, PutMapComponentError>> Handle(PutMapComponentRequest request,
@@ -25,7 +25,7 @@ public class PutMapComponentHandler : IRequestHandler<PutMapComponentRequest, Wr
             return (PutMapComponentError.NameRequired, "Name is required");
         }
 
-        var mc = await _db.MapComponents.FirstOrDefaultAsync(m => m.Id == request.Id, cancellationToken);
+        var mc = await _dbContext.MapComponents.FirstOrDefaultAsync(m => m.Id == request.Id, cancellationToken);
 
         if (mc == null)
         {
@@ -39,7 +39,7 @@ public class PutMapComponentHandler : IRequestHandler<PutMapComponentRequest, Wr
 
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

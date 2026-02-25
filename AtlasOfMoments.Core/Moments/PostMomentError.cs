@@ -3,6 +3,11 @@ namespace AtlasOfMoments.Core.Moments;
 public enum PostMomentError
 {
     TitleRequired,
-    ErrorSavingMoment
+    ErrorSavingMoment,
+    TimelineNotFound,
+    TimelineAccessDenied,
+    ActorNotFound,
+    TagNotFound,
+    MomentTypeNotFound,
+    InvalidMediaType
 }
-// Renamed from PostMomentError

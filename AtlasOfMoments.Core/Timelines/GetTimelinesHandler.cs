@@ -11,17 +11,17 @@ namespace AtlasOfMoments.Core.Timelines;
 
 public class GetTimelinesHandler : IRequestHandler<GetTimelinesRequest, WrappedResult<GetTimelinesResponse, GetTimelinesError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public GetTimelinesHandler(MomentDbContext db)
+    public GetTimelinesHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<GetTimelinesResponse, GetTimelinesError>> Handle(GetTimelinesRequest request,
         CancellationToken cancellationToken)
     {
-        var timelines = await _db.Timelines.AsNoTracking().ToListAsync(cancellationToken);
+        var timelines = await _dbContext.Timelines.AsNoTracking().ToListAsync(cancellationToken);
         var timelineViewModels = new Collection<TimelineViewModel>(timelines.ConvertAll(TimelineToViewModel));
         return new GetTimelinesResponse
         {

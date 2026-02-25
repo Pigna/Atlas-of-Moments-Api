@@ -19,6 +19,8 @@ public class MomentDbContext(DbContextOptions<MomentDbContext> options) : DbCont
 
     public DbSet<MomentActor> MomentActors { get; set; }
 
+    public DbSet<MomentImageActor> MomentImageActors { get; set; }
+
     public DbSet<TimelineMoment> TimelineMoments { get; set; }
 
     public DbSet<MomentMapComponent> MomentMapComponents { get; set; }

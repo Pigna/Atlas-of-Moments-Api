@@ -10,11 +10,11 @@ namespace AtlasOfMoments.Core.Users;
 
 public class PutUserHandler : IRequestHandler<PutUserRequest, WrappedResult<PutUserResponse, PutUserError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public PutUserHandler(MomentDbContext db)
+    public PutUserHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<PutUserResponse, PutUserError>> Handle(PutUserRequest request,
@@ -30,7 +30,7 @@ public class PutUserHandler : IRequestHandler<PutUserRequest, WrappedResult<PutU
             return (PutUserError.EmailRequired, "Email is required");
         }
 
-        var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == request.Id, cancellationToken);
+        var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == request.Id, cancellationToken);
 
         if (user == null)
         {
@@ -46,7 +46,7 @@ public class PutUserHandler : IRequestHandler<PutUserRequest, WrappedResult<PutU
 
         try
         {
-            await _db.SaveChangesAsync(cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)
         {

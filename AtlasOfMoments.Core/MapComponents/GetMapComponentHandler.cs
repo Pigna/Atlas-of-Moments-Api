@@ -9,17 +9,17 @@ namespace AtlasOfMoments.Core.MapComponents;
 
 public class GetMapComponentHandler : IRequestHandler<GetMapComponentRequest, WrappedResult<GetMapComponentResponse, GetMapComponentError>>
 {
-    private readonly MomentDbContext _db;
+    private readonly MomentDbContext _dbContext;
 
-    public GetMapComponentHandler(MomentDbContext db)
+    public GetMapComponentHandler(MomentDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async ValueTask<WrappedResult<GetMapComponentResponse, GetMapComponentError>> Handle(GetMapComponentRequest request,
         CancellationToken cancellationToken)
     {
-        var mc = await _db.MapComponents
+        var mc = await _dbContext.MapComponents
             .AsNoTracking()
             .FirstOrDefaultAsync(m => m.Id == request.Id, cancellationToken);
 
