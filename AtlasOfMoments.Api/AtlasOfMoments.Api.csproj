@@ -2,20 +2,20 @@
 
     <PropertyGroup>
         <RootNamespace>AtlasOfMoments.Api</RootNamespace>
-        <UserSecretId>atlas-of-moments-api</UserSecretId>
-    </PropertyGroup>
+        <UserSecretsId>atlas-of-moments-api</UserSecretsId>
+  </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\AtlasOfMoments.Core\AtlasOfMoments.Core.csproj"/>
+        <ProjectReference Include="..\AtlasOfMoments.Core\AtlasOfMoments.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="FluentValidation.DependencyInjectionExtensions"/>
-        <PackageReference Include="Mediator.Abstractions"/>
-        <PackageReference Include="Scalar.AspNetCore"/>
-        <PackageReference Include="Serilog"/>
-        <PackageReference Include="Serilog.AspNetCore"/>
-        <PackageReference Include="Serilog.Sinks.Seq"/>
+        <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+        <PackageReference Include="Mediator.Abstractions" />
+        <PackageReference Include="Scalar.AspNetCore" />
+        <PackageReference Include="Serilog" />
+        <PackageReference Include="Serilog.AspNetCore" />
+        <PackageReference Include="Serilog.Sinks.Seq" />
     </ItemGroup>
 
 </Project>
