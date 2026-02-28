@@ -22,6 +22,9 @@ internal static class ServiceCollectionExtensions
 
         services.AddHttpContextAccessor();
 
+        // TODO: Required for OpenAPI/Swagger generation?
+        services.AddEndpointsApiExplorer();
+
         // services.AddRouteKebaberizer();
         //Fluent validation
         //Telementry

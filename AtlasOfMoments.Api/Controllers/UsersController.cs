@@ -10,11 +10,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AtlasOfMoments.Api.Controllers;
 
+/// <summary>
+/// Controller for managing users in the Atlas of Moments application. Provides endpoints for creating, retrieving, updating, and deleting users.
+/// </summary>
 [ApiController]
 [Route("[controller]")]
 [Consumes(MediaTypeNames.Application.Json)]
 [Produces(MediaTypeNames.Application.Json)]
-internal sealed class UsersController : ControllerBase
+public sealed class UsersController : ControllerBase
 {
     private readonly IMediator _mediator;
 

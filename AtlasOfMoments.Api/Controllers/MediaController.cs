@@ -10,11 +10,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AtlasOfMoments.Api.Controllers;
 
+/// <summary>
+/// Controller for managing media uploads in the Atlas of Moments application. Provides an endpoint for uploading media files (images and videos) associated with moments.
+/// </summary>
 [ApiController]
 [Route("[controller]")]
 [Consumes(MediaTypeNames.Application.Json)]
 [Produces(MediaTypeNames.Application.Json)]
-internal sealed class MediaController : ControllerBase
+public sealed class MediaController : ControllerBase
 {
     private readonly IMediator _mediator;
 

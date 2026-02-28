@@ -35,9 +35,10 @@ internal static class WebApplicationExtensions
 
         //TODO: Add check for environment and only use in development
         app.MapOpenApi();
-        app.MapControllers();
 
         app.MapScalarApiReference();
+
+        app.MapControllers();
         // app.MapHealthChecks("/health").AllowAnonymous();
     }
 }

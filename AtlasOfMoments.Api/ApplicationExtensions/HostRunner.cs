@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
+using Serilog;
 
 namespace AtlasOfMoments.Api.ApplicationExtensions;
 
@@ -23,12 +24,20 @@ internal static class HostRunner
         }
         catch (Exception ex)
         {
-            // Log the error to console since logging infrastructure might not be set up yet
+            // Log the error using Serilog if available, otherwise to console
+            Log.Fatal(ex, "Application startup failed");
+
+            // Also log to console since logging infrastructure might not be set up yet
             Console.WriteLine($"Application startup failed: {ex.Message}");
             Console.WriteLine($"Stack trace: {ex.StackTrace}");
 
             // Re-throw to ensure proper exit code
             throw;
+        }
+        finally
+        {
+            // Ensure Serilog is flushed and disposed
+            await Log.CloseAndFlushAsync();
         }
     }
 }

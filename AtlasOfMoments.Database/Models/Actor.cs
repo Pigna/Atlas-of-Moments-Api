@@ -49,7 +49,7 @@ internal sealed class ActorTypeConfiguration : IEntityTypeConfiguration<Actor>
         builder.Property(a => a.Email).HasMaxLength(200);
         builder.Property(a => a.PhoneNumber).HasMaxLength(50);
         builder.Property(a => a.ProfilePictureUrl).HasMaxLength(500);
-        builder.Property(a => a.Notes).HasColumnType("nvarchar(max)");
+        builder.Property(a => a.Notes).HasMaxLength(4000);
 
         builder.HasIndex(a => a.UserId);
         builder.HasIndex(a => a.MapComponentId);

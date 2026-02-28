@@ -10,11 +10,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AtlasOfMoments.Api.Controllers;
 
+/// <summary>
+/// Controller for managing map components in the Atlas of Moments application. Provides endpoints for creating, retrieving, updating, and deleting map components.
+/// </summary>
 [ApiController]
 [Route("[controller]")]
 [Consumes(MediaTypeNames.Application.Json)]
 [Produces(MediaTypeNames.Application.Json)]
-internal sealed class MapComponentsController : ControllerBase
+public sealed class MapComponentsController : ControllerBase
 {
     private readonly IMediator _mediator;
 

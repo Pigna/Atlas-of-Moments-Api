@@ -10,11 +10,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AtlasOfMoments.Api.Controllers;
 
+/// <summary>
+/// Controller for managing timelines in the Atlas of Moments application. Provides endpoints for creating, retrieving, updating, and deleting timelines.
+/// </summary>
 [ApiController]
 [Route("[controller]")]
 [Consumes(MediaTypeNames.Application.Json)]
 [Produces(MediaTypeNames.Application.Json)]
-internal sealed class TimelinesController : ControllerBase
+public sealed class TimelinesController : ControllerBase
 {
     private readonly IMediator _mediator;
 

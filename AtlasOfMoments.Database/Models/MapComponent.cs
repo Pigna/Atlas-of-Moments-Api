@@ -69,13 +69,11 @@ internal sealed class MapComponentTypeConfiguration : IEntityTypeConfiguration<M
         builder.Property(mc => mc.ComponentType).HasMaxLength(50);
         builder.Property(mc => mc.PrivacySetting).HasMaxLength(50);
 
-        const string columnTypeVarcharMax = "nvarchar(max)";
-
-        builder.Property(mc => mc.BoundaryData).HasColumnType(columnTypeVarcharMax);
-        builder.Property(mc => mc.CoordinateSystem).HasColumnType(columnTypeVarcharMax);
-        builder.Property(mc => mc.DefaultView).HasColumnType(columnTypeVarcharMax);
-        builder.Property(mc => mc.MomentDisplaySettings).HasColumnType(columnTypeVarcharMax);
-        builder.Property(mc => mc.StyleConfiguration).HasColumnType(columnTypeVarcharMax);
+        builder.Property(mc => mc.BoundaryData).HasMaxLength(4000);
+        builder.Property(mc => mc.CoordinateSystem).HasMaxLength(4000);
+        builder.Property(mc => mc.DefaultView).HasMaxLength(4000);
+        builder.Property(mc => mc.MomentDisplaySettings).HasMaxLength(4000);
+        builder.Property(mc => mc.StyleConfiguration).HasMaxLength(4000);
 
         builder.HasIndex(mc => mc.UserId);
         builder.HasIndex(mc => mc.ParentComponentId);

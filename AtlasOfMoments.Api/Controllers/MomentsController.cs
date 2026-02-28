@@ -10,11 +10,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AtlasOfMoments.Api.Controllers;
 
+/// <summary>
+/// Controller for managing moments in the Atlas of Moments application. Provides endpoints for creating, retrieving, updating, and deleting moments.
+/// </summary>
 [ApiController]
 [Route("[controller]")]
 [Consumes(MediaTypeNames.Application.Json)]
 [Produces(MediaTypeNames.Application.Json)]
-internal sealed class MomentsController : ControllerBase
+public sealed class MomentsController : ControllerBase
 {
     private readonly IMediator _mediator;
 

@@ -32,7 +32,7 @@ internal sealed class TimelineMapComponentTypeConfiguration : IEntityTypeConfigu
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.HasKey(tmc => tmc.Id);
-        builder.Property(tmc => tmc.DisplaySettings).HasColumnType("nvarchar(max)");
+        builder.Property(tmc => tmc.DisplaySettings).HasMaxLength(4000);
         builder.HasIndex(tmc => new
                 {
                     tmc.TimelineId,
