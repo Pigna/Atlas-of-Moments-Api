@@ -12,7 +12,7 @@ await HostRunner.RunAsync(async () =>
 
         var app = builder.Build();
 
-        app.UseApiWebApplication();
+        await app.UseApiWebApplicationAsync();
         await app.RunAsync();
     }
 );
