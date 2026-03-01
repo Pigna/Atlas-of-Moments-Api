@@ -21,6 +21,10 @@ public sealed class MediaController : ControllerBase
 {
     private readonly IMediator _mediator;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MediaController"/> class.
+    /// </summary>
+    /// <param name="mediator">The mediator for handling requests</param>
     public MediaController(IMediator mediator)
     {
         _mediator = mediator;

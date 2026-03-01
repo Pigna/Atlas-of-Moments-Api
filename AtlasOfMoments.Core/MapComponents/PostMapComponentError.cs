@@ -1,4 +1,4 @@
-﻿﻿namespace AtlasOfMoments.Core.MapComponents;
+﻿namespace AtlasOfMoments.Core.MapComponents;
 
 public enum PostMapComponentError
 {

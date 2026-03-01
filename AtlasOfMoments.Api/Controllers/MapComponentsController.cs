@@ -21,6 +21,10 @@ public sealed class MapComponentsController : ControllerBase
 {
     private readonly IMediator _mediator;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MapComponentsController"/> class.
+    /// </summary>
+    /// <param name="mediator">The mediator for handling requests</param>
     public MapComponentsController(IMediator mediator)
     {
         _mediator = mediator;

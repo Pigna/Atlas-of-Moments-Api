@@ -21,6 +21,10 @@ public sealed class MomentsController : ControllerBase
 {
     private readonly IMediator _mediator;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MomentsController"/> class.
+    /// </summary>
+    /// <param name="mediator">The mediator for handling requests</param>
     public MomentsController(IMediator mediator)
     {
         _mediator = mediator;
