@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.Serialization;
+using AtlasOfMoments.Database.Enums;
 
 namespace AtlasOfMoments.Core.Timelines;
 
@@ -20,6 +21,9 @@ public record TimelineViewModel
 
     [DataMember]
     public required bool IsPrimary { get; set; }
+
+    [DataMember]
+    public required PrivacySetting PrivacySetting { get; set; }
 
     [DataMember]
     public required DateTime CreatedAt { get; set; }

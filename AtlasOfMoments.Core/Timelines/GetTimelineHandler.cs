@@ -37,6 +37,7 @@ public class GetTimelineHandler : IRequestHandler<GetTimelineRequest, WrappedRes
                 Name = timeline.Name,
                 Description = timeline.Description,
                 IsPrimary = timeline.IsPrimary,
+                PrivacySetting = timeline.PrivacySetting,
                 CreatedAt = timeline.CreatedAt
             }
         };
