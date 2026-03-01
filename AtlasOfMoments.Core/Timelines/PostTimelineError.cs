@@ -3,6 +3,5 @@
 public enum PostTimelineError
 {
     NameRequired,
-    UserIdRequired,
     ErrorSavingTimeline
 }

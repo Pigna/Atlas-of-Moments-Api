@@ -29,7 +29,6 @@ public sealed class MediaController : ControllerBase
     /// <summary>
     /// Uploads media (image or video).
     /// </summary>
-    /// <param name="userId">The user ID uploading the media</param>
     /// <param name="file">The media file to upload</param>
     /// <param name="cancellationToken"></param>
     /// <returns>The uploaded media URL and type</returns>
@@ -37,7 +36,6 @@ public sealed class MediaController : ControllerBase
     [HttpPost("upload")]
     [Consumes("multipart/form-data")]
     public async Task<Results<Ok<UploadMediaResponse>, BadRequest<string>>> UploadAsync(
-        [FromForm] Guid userId,
         [FromForm] IFormFile file,
         CancellationToken cancellationToken)
     {
@@ -56,7 +54,6 @@ public sealed class MediaController : ControllerBase
 
         var request = new UploadMediaRequest
         {
-            UserId = userId,
             FileName = file.FileName,
             ContentType = file.ContentType,
             FileContent = fileContent

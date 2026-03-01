@@ -15,9 +15,6 @@ public record PostMomentRequest : IRequest<WrappedResult<PostMomentResponse, Pos
     public required Guid TimelineId { get; init; }
 
     [DataMember]
-    public required Guid CreatedByUserId { get; init; } // TODO: Replace with Auth0 user ID when authentication is implemented
-
-    [DataMember]
     public required string Title { get; init; }
 
     [DataMember]
@@ -63,9 +60,6 @@ internal sealed class PostMomentRequestValidator : AbstractValidator<PostMomentR
     public PostMomentRequestValidator()
     {
         RuleFor(x => x.TimelineId)
-            .NotEmpty();
-
-        RuleFor(x => x.CreatedByUserId)
             .NotEmpty();
 
         RuleFor(x => x.Title)

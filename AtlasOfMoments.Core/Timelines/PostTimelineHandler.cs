@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using AtlasOfMoments.Core.Constants;
 using AtlasOfMoments.Database.Context;
 using AtlasOfMoments.Database.Models;
 using Mediator;
@@ -25,15 +26,10 @@ public class PostTimelineHandler : IRequestHandler<PostTimelineRequest, WrappedR
             return (PostTimelineError.NameRequired, "Name is required");
         }
 
-        if (request.UserId == Guid.Empty)
-        {
-            return (PostTimelineError.UserIdRequired, "UserId is required");
-        }
-
         var timeline = new Timeline
         {
             Id = Guid.NewGuid(),
-            UserId = request.UserId,
+            UserId = AuthConstants.DefaultUserId,
             Name = request.Name,
             Description = request.Description,
             IsPrimary = request.IsPrimary,

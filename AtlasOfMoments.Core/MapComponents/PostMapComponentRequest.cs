@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
 using FluentValidation;
@@ -10,9 +10,6 @@ namespace AtlasOfMoments.Core.MapComponents;
 [DataContract]
 public record PostMapComponentRequest : IRequest<WrappedResult<PostMapComponentResponse, PostMapComponentError>>
 {
-    [DataMember]
-    public required Guid UserId { get; set; }
-
     [DataMember]
     public required string Name { get; set; }
 
@@ -31,8 +28,6 @@ internal sealed class PostMapComponentRequestValidator : AbstractValidator<PostM
 {
     public PostMapComponentRequestValidator()
     {
-        RuleFor(x => x.UserId)
-            .NotEmpty();
 
         RuleFor(x => x.Name)
             .NotEmpty()

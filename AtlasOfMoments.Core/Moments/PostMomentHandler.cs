@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using AtlasOfMoments.Core.Constants;
 using AtlasOfMoments.Core.Services;
 using AtlasOfMoments.Database.Context;
 using AtlasOfMoments.Database.Enums;
@@ -28,10 +29,11 @@ public class PostMomentHandler : IRequestHandler<PostMomentRequest, WrappedResul
     public async ValueTask<WrappedResult<PostMomentResponse, PostMomentError>> Handle(PostMomentRequest request,
         CancellationToken cancellationToken)
     {
-        // TODO: Replace CreatedByUserId with authenticated user ID from Auth0 when authentication is implemented
+        // Use static default user ID until authentication is implemented
+        var userId = AuthConstants.DefaultUserId;
 
         // Ensure user exists
-        var user = await _dbContext.Users.FindAsync([request.CreatedByUserId], cancellationToken)
+        var user = await _dbContext.Users.FindAsync([userId], cancellationToken)
             .ConfigureAwait(false);
         if (user == null)
         {
@@ -39,7 +41,7 @@ public class PostMomentHandler : IRequestHandler<PostMomentRequest, WrappedResul
         }
 
         // Validate and get or create timeline
-        var timeline = await GetOrCreateTimelineAsync(request.TimelineId, request.CreatedByUserId, cancellationToken)
+        var timeline = await GetOrCreateTimelineAsync(request.TimelineId, userId, cancellationToken)
             .ConfigureAwait(false);
         if (timeline == null)
         {
@@ -61,7 +63,7 @@ public class PostMomentHandler : IRequestHandler<PostMomentRequest, WrappedResul
         // Ensure all ActorIds exist (create if they don't)
         var validatedActorIds = await _actorService.EnsureActorsExistAsync(
             request.ActorIds.ToList(),
-            request.CreatedByUserId,
+            userId,
             cancellationToken)
             .ConfigureAwait(false);
 
@@ -75,7 +77,7 @@ public class PostMomentHandler : IRequestHandler<PostMomentRequest, WrappedResul
         var allMediaActorIds = request.Media.SelectMany(m => m.TaggedActorIds).Distinct().ToList();
         var validatedMediaActorIds = await _actorService.EnsureActorsExistAsync(
             allMediaActorIds,
-            request.CreatedByUserId,
+            userId,
             cancellationToken)
             .ConfigureAwait(false);
 
@@ -103,7 +105,7 @@ public class PostMomentHandler : IRequestHandler<PostMomentRequest, WrappedResul
                 PrivacySetting = Enum.Parse<PrivacySetting>(request.PrivacySetting),
                 PersonalHighlights = request.PersonalHighlights,
                 IsOriginal = true,
-                CreatedByUserId = request.CreatedByUserId,
+                CreatedByUserId = userId,
                 CreatedAt = now,
                 UpdatedAt = now
             };

@@ -11,9 +11,6 @@ namespace AtlasOfMoments.Core.Media;
 public record UploadMediaRequest : IRequest<WrappedResult<UploadMediaResponse, UploadMediaError>>
 {
     [DataMember]
-    public required Guid UserId { get; init; } // TODO: Replace with Auth0 user ID when authentication is implemented
-
-    [DataMember]
     public required string FileName { get; init; }
 
     [DataMember]
@@ -32,8 +29,6 @@ internal sealed class UploadMediaRequestValidator : AbstractValidator<UploadMedi
 
     public UploadMediaRequestValidator()
     {
-        RuleFor(x => x.UserId)
-            .NotEmpty();
 
         RuleFor(x => x.FileName)
             .NotEmpty()

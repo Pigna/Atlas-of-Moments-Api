@@ -95,7 +95,6 @@ public sealed class MapComponentsController : ControllerBase
             error => error switch
             {
                 PostMapComponentError.NameRequired => TypedResults.BadRequest("Name is required."),
-                PostMapComponentError.UserIdRequired => TypedResults.BadRequest("UserId is required."),
                 PostMapComponentError.ErrorSavingMapComponent => TypedResults.BadRequest(
                     "An error occurred while creating the map component."
                 ),

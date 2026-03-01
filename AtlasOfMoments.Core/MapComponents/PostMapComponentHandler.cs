@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using AtlasOfMoments.Core.Constants;
 using AtlasOfMoments.Database.Context;
 using AtlasOfMoments.Database.Models;
 using Mediator;
@@ -26,15 +27,10 @@ public class PostMapComponentHandler : IRequestHandler<PostMapComponentRequest,
             return (PostMapComponentError.NameRequired, "Name is required");
         }
 
-        if (request.UserId == Guid.Empty)
-        {
-            return (PostMapComponentError.UserIdRequired, "UserId is required");
-        }
-
         var mapComponent = new MapComponent
         {
             Id = Guid.NewGuid(),
-            UserId = request.UserId,
+            UserId = AuthConstants.DefaultUserId,
             Name = request.Name,
             MapType = request.MapType,
             NestingLevel = request.NestingLevel,

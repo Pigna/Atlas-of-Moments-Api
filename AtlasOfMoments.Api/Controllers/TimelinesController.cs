@@ -89,7 +89,6 @@ public sealed class TimelinesController : ControllerBase
             error => error switch
             {
                 PostTimelineError.NameRequired => TypedResults.BadRequest("Name is required."),
-                PostTimelineError.UserIdRequired => TypedResults.BadRequest("UserId is required."),
                 PostTimelineError.ErrorSavingTimeline => TypedResults.BadRequest("An error occurred while creating the timeline."),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }

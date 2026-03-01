@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using AtlasOfMoments.Core.Constants;
 using AtlasOfMoments.Database.Context;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
@@ -34,9 +35,12 @@ public class UploadMediaHandler : IRequestHandler<UploadMediaRequest, WrappedRes
         UploadMediaRequest request,
         CancellationToken cancellationToken)
     {
-        // TODO: Replace with authenticated user validation from Auth0
+        // Use static default user ID until authentication is implemented
+        var userId = AuthConstants.DefaultUserId;
+
+        // Validate user exists
         var userExists = await _dbContext.Users
-            .AnyAsync(u => u.Id == request.UserId, cancellationToken)
+            .AnyAsync(u => u.Id == userId, cancellationToken)
             .ConfigureAwait(false);
 
         if (!userExists)
@@ -65,7 +69,7 @@ public class UploadMediaHandler : IRequestHandler<UploadMediaRequest, WrappedRes
         {
             // Generate unique filename
             var uniqueFileName = $"{Guid.NewGuid()}{extension}";
-            var userFolder = Path.Combine(_uploadBasePath, request.UserId.ToString());
+            var userFolder = Path.Combine(_uploadBasePath, userId.ToString());
 
             // Ensure user folder exists
             if (!Directory.Exists(userFolder))
@@ -80,7 +84,7 @@ public class UploadMediaHandler : IRequestHandler<UploadMediaRequest, WrappedRes
                 .ConfigureAwait(false);
 
             // Generate relative URL (can be served by the API)
-            var mediaUrl = $"/uploads/media/{request.UserId}/{uniqueFileName}";
+            var mediaUrl = $"/uploads/media/{userId}/{uniqueFileName}";
 
             return new UploadMediaResponse
             {
