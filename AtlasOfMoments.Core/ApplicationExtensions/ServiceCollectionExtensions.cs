@@ -6,6 +6,8 @@ using AtlasOfMoments.Database.Context;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Sieve.Models;
+using Sieve.Services;
 
 namespace AtlasOfMoments.Core.ApplicationExtensions;
 
@@ -18,6 +20,14 @@ public static class ServiceCollectionExtensions
 
         // Register FluentValidation validators from the Core assembly
         services.AddValidatorsFromAssemblyContaining<PostUserRequest>();
+
+        // Configure Sieve for filtering and pagination
+        services.Configure<SieveOptions>(options =>
+        {
+            options.DefaultPageSize = 20;
+            options.MaxPageSize = 100;
+        });
+        services.AddScoped<ISieveProcessor, ApplicationSieveProcessor>();
 
         // Register services
         services.AddScoped<IActorService, ActorService>();

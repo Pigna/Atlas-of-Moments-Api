@@ -1,7 +1,9 @@
-﻿namespace AtlasOfMoments.Core.Timelines;
+﻿﻿namespace AtlasOfMoments.Core.Timelines;
 
 public enum PostTimelineError
 {
     NameRequired,
-    ErrorSavingTimeline
+    ErrorSavingTimeline,
+    MapComponentNotFound,
+    MapComponentMustBeWorld
 }

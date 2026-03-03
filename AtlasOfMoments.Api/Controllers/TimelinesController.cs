@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Net.Mime;
 using System.Threading;
 using System.Threading.Tasks;
@@ -94,6 +94,8 @@ public sealed class TimelinesController : ControllerBase
             {
                 PostTimelineError.NameRequired => TypedResults.BadRequest("Name is required."),
                 PostTimelineError.ErrorSavingTimeline => TypedResults.BadRequest("An error occurred while creating the timeline."),
+                PostTimelineError.MapComponentNotFound => TypedResults.BadRequest("Map component not found."),
+                PostTimelineError.MapComponentMustBeWorld => TypedResults.BadRequest("Timeline must be linked to a World-level map component."),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -124,6 +126,8 @@ public sealed class TimelinesController : ControllerBase
                 PutTimelineError.TimelineNotFound => TypedResults.NotFound(),
                 PutTimelineError.NameRequired => TypedResults.BadRequest("Name is required."),
                 PutTimelineError.ErrorUpdatingTimeline => TypedResults.BadRequest("An error occurred while updating the timeline."),
+                PutTimelineError.MapComponentNotFound => TypedResults.BadRequest("Map component not found."),
+                PutTimelineError.MapComponentMustBeWorld => TypedResults.BadRequest("Timeline must be linked to a World-level map component."),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );

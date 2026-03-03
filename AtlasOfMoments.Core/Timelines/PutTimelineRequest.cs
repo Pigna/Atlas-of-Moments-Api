@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
 using FluentValidation;
@@ -21,6 +21,9 @@ public record PutTimelineRequest : IRequest<WrappedResult<PutTimelineResponse, P
 
     [DataMember]
     public bool IsPrimary { get; set; }
+
+    [DataMember]
+    public Guid? MapComponentId { get; set; }
 }
 
 [SuppressMessage("Microsoft.Performance", "CA1812: Avoid uninstantiated internal classes", Justification = "Used by FluentValidation")]

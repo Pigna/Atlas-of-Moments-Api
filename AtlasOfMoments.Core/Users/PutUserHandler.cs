@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Database.Context;
+using AtlasOfMoments.Database.Models;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ResultWrapper;
@@ -55,15 +56,20 @@ public class PutUserHandler : IRequestHandler<PutUserRequest, WrappedResult<PutU
 
         return new PutUserResponse
         {
-            User = new UserViewModel
-            {
-                UserId = user.Id,
-                Username = user.Username,
-                Email = user.Email,
-                OAuthProvider = user.OAuthProvider,
-                ProfilePictureUrl = user.ProfilePictureUrl,
-                CreatedAt = user.CreatedAt
-            }
+            User = MapToViewModel(user)
+        };
+    }
+
+    private static UserViewModel MapToViewModel(User user)
+    {
+        return new UserViewModel
+        {
+            UserId = user.Id,
+            Username = user.Username,
+            Email = user.Email,
+            OAuthProvider = user.OAuthProvider,
+            ProfilePictureUrl = user.ProfilePictureUrl,
+            CreatedAt = user.CreatedAt
         };
     }
 }

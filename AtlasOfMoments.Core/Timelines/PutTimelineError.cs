@@ -1,8 +1,10 @@
-﻿namespace AtlasOfMoments.Core.Timelines;
+﻿﻿namespace AtlasOfMoments.Core.Timelines;
 
 public enum PutTimelineError
 {
     TimelineNotFound,
     NameRequired,
-    ErrorUpdatingTimeline
+    ErrorUpdatingTimeline,
+    MapComponentNotFound,
+    MapComponentMustBeWorld
 }
