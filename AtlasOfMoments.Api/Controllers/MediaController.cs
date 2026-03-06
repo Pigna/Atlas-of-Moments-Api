@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Core.Media;
 using Mediator;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -13,6 +14,7 @@ namespace AtlasOfMoments.Api.Controllers;
 /// <summary>
 /// Controller for managing media uploads in the Atlas of Moments application. Provides an endpoint for uploading media files (images and videos) associated with moments.
 /// </summary>
+[Authorize]
 [ApiController]
 [Route("[controller]")]
 [Consumes(MediaTypeNames.Application.Json)]

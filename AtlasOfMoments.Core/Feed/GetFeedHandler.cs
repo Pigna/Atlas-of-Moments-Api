@@ -73,7 +73,6 @@ public class GetFeedHandler : IRequestHandler<GetFeedRequest, WrappedResult<GetF
                 .Include(m => m.MomentTags)
                     .ThenInclude(mt => mt.Tag)
                 .Include(m => m.TimelineMoments)
-                    .ThenInclude(tm => tm.Timeline)
                 .Include(m => m.CreatedByUser)
                 .Include(m => m.MomentType)
                 .OrderByDescending(m => m.DateTime);

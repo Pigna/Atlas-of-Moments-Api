@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Threading.Tasks;
@@ -38,9 +39,22 @@ internal static class WebApplicationExtensions
         //TODO: Add check for environment and only use in development
         app.MapOpenApi();
 
-        app.MapScalarApiReference();
+        app.UseScalar();
 
         app.MapControllers();
         // app.MapHealthChecks("/health").AllowAnonymous();
+    }
+
+    private static void UseScalar(this WebApplication app, Action<ScalarOptions>? configureOptions = null)
+    {
+        app.MapScalarApiReference(options =>
+        {
+            options.WithTitle("Atlas of Moments API");
+            options.WithTheme(ScalarTheme.Purple);
+            options.WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+            options.PersistentAuthentication = true;
+
+            configureOptions?.Invoke(options);
+        });
     }
 }

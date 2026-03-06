@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Core.Users;
 using Mediator;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -13,6 +14,7 @@ namespace AtlasOfMoments.Api.Controllers;
 /// <summary>
 /// Controller for managing users in the Atlas of Moments application. Provides endpoints for creating, retrieving, updating, and deleting users.
 /// </summary>
+[Authorize]
 [ApiController]
 [Route("[controller]")]
 [Consumes(MediaTypeNames.Application.Json)]
