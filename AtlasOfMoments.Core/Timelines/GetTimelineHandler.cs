@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using AtlasOfMoments.Database.Context;
+using AtlasOfMoments.Database.Models;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ResultWrapper;
@@ -30,16 +31,21 @@ public class GetTimelineHandler : IRequestHandler<GetTimelineRequest, WrappedRes
 
         return new GetTimelineResponse
         {
-            Timeline = new TimelineViewModel
-            {
-                TimelineId = timeline.Id,
-                UserId = timeline.UserId,
-                Name = timeline.Name,
-                Description = timeline.Description,
-                IsPrimary = timeline.IsPrimary,
-                PrivacySetting = timeline.PrivacySetting,
-                CreatedAt = timeline.CreatedAt
-            }
+            Timeline = TimelineToViewModel(timeline)
+        };
+    }
+
+    private static TimelineViewModel TimelineToViewModel(Timeline timeline)
+    {
+        return new TimelineViewModel
+        {
+            TimelineId = timeline.Id,
+            UserId = timeline.UserId,
+            Name = timeline.Name,
+            Description = timeline.Description,
+            IsPrimary = timeline.IsPrimary,
+            PrivacySetting = timeline.PrivacySetting,
+            CreatedAt = timeline.CreatedAt
         };
     }
 }

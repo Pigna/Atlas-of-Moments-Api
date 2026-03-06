@@ -1,8 +1,10 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Runtime.Serialization;
 using FluentValidation;
 using Mediator;
+using Microsoft.Extensions.Options;
 using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Media;
@@ -23,12 +25,9 @@ public record UploadMediaRequest : IRequest<WrappedResult<UploadMediaResponse, U
 [SuppressMessage("Microsoft.Performance", "CA1812: Avoid uninstantiated internal classes", Justification = "Used by FluentValidation")]
 internal sealed class UploadMediaRequestValidator : AbstractValidator<UploadMediaRequest>
 {
-    private static readonly string[] AllowedImageTypes = ["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"];
-    private static readonly string[] AllowedVideoTypes = ["video/mp4", "video/mpeg", "video/quicktime", "video/webm"];
-    private const long MaxFileSizeBytes = 100 * 1024 * 1024; // 100 MB
-
-    public UploadMediaRequestValidator()
+    public UploadMediaRequestValidator(IOptions<MediaUploadOptions> options)
     {
+        var config = options.Value;
 
         RuleFor(x => x.FileName)
             .NotEmpty()
@@ -36,13 +35,14 @@ internal sealed class UploadMediaRequestValidator : AbstractValidator<UploadMedi
 
         RuleFor(x => x.ContentType)
             .NotEmpty()
-            .Must(ct => AllowedImageTypes.Contains(ct) || AllowedVideoTypes.Contains(ct))
+            .Must(ct => Array.Exists(config.AllowedImageTypes.ToArray(), t => t == ct) ||
+                        Array.Exists(config.AllowedVideoTypes.ToArray(), t => t == ct))
             .WithMessage("Content type must be a valid image or video format");
 
         RuleFor(x => x.FileContent)
             .NotEmpty()
-            .Must(fc => fc.Length <= MaxFileSizeBytes)
-            .WithMessage($"File size must not exceed {MaxFileSizeBytes / 1024 / 1024} MB");
+            .Must(fc => fc.Length <= Math.Max(MediaUploadOptions.MaxImageSizeBytes, MediaUploadOptions.MaxVideoSizeBytes))
+            .WithMessage("File size must not exceed the maximum allowed size");
     }
 }
 

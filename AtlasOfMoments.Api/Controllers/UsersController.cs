@@ -46,7 +46,7 @@ public sealed class UsersController : ControllerBase
         return result.Match<Results<Ok<GetUsersResponse>, BadRequest<string>>>(success => TypedResults.Ok(success),
             error => error switch
             {
-                GetUsersError.ErrorRetrievingUsers => TypedResults.BadRequest("An error occurred while retrieving users."),
+                GetUsersError.ErrorRetrievingUsers => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -72,7 +72,7 @@ public sealed class UsersController : ControllerBase
             error => error switch
             {
                 GetUserError.UserNotFound => TypedResults.NotFound(),
-                GetUserError.Error => TypedResults.BadRequest("An error occurred while processing the request."),
+                GetUserError.Error => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -94,9 +94,9 @@ public sealed class UsersController : ControllerBase
             success => TypedResults.Created($"/users/{success.User.UserId}", success),
             error => error switch
             {
-                PostUserError.UsernameRequired => TypedResults.BadRequest("Username is required."),
-                PostUserError.EmailRequired => TypedResults.BadRequest("Email is required."),
-                PostUserError.ErrorSavingUser => TypedResults.BadRequest("An error occurred while creating the user."),
+                PostUserError.UsernameRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PostUserError.EmailRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PostUserError.ErrorSavingUser => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -114,6 +114,8 @@ public sealed class UsersController : ControllerBase
     public async Task<Results<Ok<PutUserResponse>, BadRequest<string>, NotFound>> UpdateAsync(Guid id, [FromBody] PutUserRequest request,
         CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
         if (id != request.Id)
         {
             return TypedResults.BadRequest("ID mismatch between route and request body.");
@@ -124,9 +126,9 @@ public sealed class UsersController : ControllerBase
             error => error switch
             {
                 PutUserError.UserNotFound => TypedResults.NotFound(),
-                PutUserError.UsernameRequired => TypedResults.BadRequest("Username is required."),
-                PutUserError.EmailRequired => TypedResults.BadRequest("Email is required."),
-                PutUserError.ErrorUpdatingUser => TypedResults.BadRequest("An error occurred while updating the user."),
+                PutUserError.UsernameRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PutUserError.EmailRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PutUserError.ErrorUpdatingUser => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -152,7 +154,7 @@ public sealed class UsersController : ControllerBase
             error => error switch
             {
                 DeleteUserError.UserNotFound => TypedResults.NotFound(),
-                DeleteUserError.ErrorDeletingUser => TypedResults.BadRequest("An error occurred while deleting the user."),
+                DeleteUserError.ErrorDeletingUser => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );

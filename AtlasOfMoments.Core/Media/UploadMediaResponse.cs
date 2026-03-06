@@ -9,6 +9,6 @@ public record UploadMediaResponse
     public required string MediaUrl { get; init; }
 
     [DataMember]
-    public required string MediaType { get; init; } // "Image" or "Video"
+    public required string MediaType { get; init; } //TODO: Should be enum "Image" or "Video"
 }
 

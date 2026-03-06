@@ -131,16 +131,7 @@ public class PutTimelineHandler : IRequestHandler<PutTimelineRequest, WrappedRes
 
         return new PutTimelineResponse
         {
-            Timeline = new TimelineViewModel
-            {
-                TimelineId = timeline.Id,
-                UserId = timeline.UserId,
-                Name = timeline.Name,
-                Description = timeline.Description,
-                IsPrimary = timeline.IsPrimary,
-                PrivacySetting = timeline.PrivacySetting,
-                CreatedAt = timeline.CreatedAt
-            }
+            Timeline = TimelineToViewModel(timeline)
         };
     }
 
@@ -157,5 +148,19 @@ public class PutTimelineHandler : IRequestHandler<PutTimelineRequest, WrappedRes
             existingTimeline.IsPrimary = false;
             existingTimeline.UpdatedAt = DateTime.UtcNow;
         }
+    }
+
+    private static TimelineViewModel TimelineToViewModel(Timeline timeline)
+    {
+        return new TimelineViewModel
+        {
+            TimelineId = timeline.Id,
+            UserId = timeline.UserId,
+            Name = timeline.Name,
+            Description = timeline.Description,
+            IsPrimary = timeline.IsPrimary,
+            PrivacySetting = timeline.PrivacySetting,
+            CreatedAt = timeline.CreatedAt
+        };
     }
 }

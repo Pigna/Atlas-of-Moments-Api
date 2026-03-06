@@ -41,20 +41,25 @@ public sealed class MediaController : ControllerBase
     /// <br/><br/><see cref="UploadMediaHandler"/>
     [HttpPost("upload")]
     [Consumes("multipart/form-data")]
+    [RequestSizeLimit(524_288_000)] // 500 MB limit
+    [RequestFormLimits(MultipartBodyLengthLimit = 524_288_000)]
     public async Task<Results<Ok<UploadMediaResponse>, BadRequest<string>>> UploadAsync(
         [FromForm] IFormFile file,
         CancellationToken cancellationToken)
     {
-        if (file == null || file.Length == 0)
+        ArgumentNullException.ThrowIfNull(file);
+
+        if (file.Length == 0)
         {
             return TypedResults.BadRequest("File is required.");
         }
 
-        // Read file content
+        // Read file content into memory
+        // Note: For very large files (>100MB), consider using streaming approach
         byte[] fileContent;
         await using (var memoryStream = new System.IO.MemoryStream())
         {
-            await file.CopyToAsync(memoryStream, cancellationToken).ConfigureAwait(false);
+            await file.OpenReadStream().CopyToAsync(memoryStream, cancellationToken).ConfigureAwait(false);
             fileContent = memoryStream.ToArray();
         }
 
@@ -71,10 +76,10 @@ public sealed class MediaController : ControllerBase
             success => TypedResults.Ok(success),
             error => error switch
             {
-                UploadMediaError.InvalidFileType => TypedResults.BadRequest("Invalid file type. Only images and videos are allowed."),
-                UploadMediaError.FileTooLarge => TypedResults.BadRequest("File size exceeds the maximum allowed size."),
-                UploadMediaError.UploadFailed => TypedResults.BadRequest("Failed to upload file."),
-                UploadMediaError.UserNotFound => TypedResults.BadRequest("User not found."),
+                UploadMediaError.InvalidFileType => TypedResults.BadRequest(result.ErrorMessage),
+                UploadMediaError.FileTooLarge => TypedResults.BadRequest(result.ErrorMessage),
+                UploadMediaError.UploadFailed => TypedResults.BadRequest(result.ErrorMessage),
+                UploadMediaError.UserNotFound => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );

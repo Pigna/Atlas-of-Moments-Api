@@ -47,9 +47,7 @@ public sealed class MapComponentsController : ControllerBase
             success => TypedResults.Ok(success),
             error => error switch
             {
-                GetMapComponentsError.ErrorRetrievingMapComponents => TypedResults.BadRequest(
-                    "An error occurred while retrieving map components."
-                ),
+                GetMapComponentsError.ErrorRetrievingMapComponents => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -77,7 +75,7 @@ public sealed class MapComponentsController : ControllerBase
             error => error switch
             {
                 GetMapComponentError.MapComponentNotFound => TypedResults.NotFound(),
-                GetMapComponentError.Error => TypedResults.BadRequest("An error occurred while processing the request."),
+                GetMapComponentError.Error => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -100,10 +98,8 @@ public sealed class MapComponentsController : ControllerBase
             success => TypedResults.Created($"/map-components/{success.MapComponent.MapComponentId}", success),
             error => error switch
             {
-                PostMapComponentError.NameRequired => TypedResults.BadRequest("Name is required."),
-                PostMapComponentError.ErrorSavingMapComponent => TypedResults.BadRequest(
-                    "An error occurred while creating the map component."
-                ),
+                PostMapComponentError.NameRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PostMapComponentError.ErrorSavingMapComponent => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -122,6 +118,8 @@ public sealed class MapComponentsController : ControllerBase
         [FromBody] PutMapComponentRequest request,
         CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
         if (id != request.Id)
         {
             return TypedResults.BadRequest("ID mismatch between route and request body.");
@@ -132,9 +130,8 @@ public sealed class MapComponentsController : ControllerBase
             error => error switch
             {
                 PutMapComponentError.MapComponentNotFound => TypedResults.NotFound(),
-                PutMapComponentError.NameRequired => TypedResults.BadRequest("Name is required."),
-                PutMapComponentError.ErrorUpdatingMapComponent => TypedResults.BadRequest(
-                    "An error occurred while updating the map component."
+                PutMapComponentError.NameRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PutMapComponentError.ErrorUpdatingMapComponent => TypedResults.BadRequest(result.ErrorMessage
                 ),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
@@ -161,9 +158,7 @@ public sealed class MapComponentsController : ControllerBase
             error => error switch
             {
                 DeleteMapComponentError.MapComponentNotFound => TypedResults.NotFound(),
-                DeleteMapComponentError.ErrorDeletingMapComponent => TypedResults.BadRequest(
-                    "An error occurred while deleting the map component."
-                ),
+                DeleteMapComponentError.ErrorDeletingMapComponent => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );

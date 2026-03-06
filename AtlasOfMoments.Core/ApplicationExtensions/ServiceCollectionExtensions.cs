@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using AtlasOfMoments.Core.Media;
 using AtlasOfMoments.Core.Services;
 using AtlasOfMoments.Core.Users;
 using AtlasOfMoments.Database.ApplicationExtensions;
@@ -6,6 +7,7 @@ using AtlasOfMoments.Database.Context;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Sieve.Models;
 using Sieve.Services;
 
@@ -20,6 +22,9 @@ public static class ServiceCollectionExtensions
 
         // Register FluentValidation validators from the Core assembly
         services.AddValidatorsFromAssemblyContaining<PostUserRequest>();
+
+        // Configure media upload options
+        services.AddSingleton(Options.Create(new MediaUploadOptions()));
 
         // Configure Sieve for filtering and pagination
         services.Configure<SieveOptions>(options =>

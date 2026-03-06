@@ -47,7 +47,7 @@ public sealed class MomentsController : ControllerBase
         return result.Match<Results<Ok<GetMomentsResponse>, BadRequest<string>>>(success => TypedResults.Ok(success),
             error => error switch
             {
-                GetMomentsError.ErrorRetrievingMoments => TypedResults.BadRequest("An error occurred while processing the request."),
+                GetMomentsError.ErrorRetrievingMoments => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -77,7 +77,7 @@ public sealed class MomentsController : ControllerBase
             error => error switch
             {
                 GetMomentsByTimelineError.TimelineNotFound => TypedResults.NotFound(),
-                GetMomentsByTimelineError.ErrorRetrievingMoments => TypedResults.BadRequest("An error occurred while processing the request."),
+                GetMomentsByTimelineError.ErrorRetrievingMoments => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -104,7 +104,7 @@ public sealed class MomentsController : ControllerBase
             error => error switch
             {
                 GetMomentError.MomentNotFound => TypedResults.NotFound(),
-                GetMomentError.Error => TypedResults.BadRequest("An error occurred while processing the request."),
+                GetMomentError.Error => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -127,14 +127,14 @@ public sealed class MomentsController : ControllerBase
             success => TypedResults.Created($"/moments/{success.Moment.Id}", success),
             error => error switch
             {
-                PostMomentError.TitleRequired => TypedResults.BadRequest("Title is required."),
-                PostMomentError.ErrorSavingMoment => TypedResults.BadRequest("An error occurred while creating the moment."),
-                PostMomentError.TimelineNotFound => TypedResults.BadRequest("Timeline not found."),
-                PostMomentError.TimelineAccessDenied => TypedResults.BadRequest("Access denied to timeline."),
-                PostMomentError.ActorNotFound => TypedResults.BadRequest("One or more actors not found."),
-                PostMomentError.TagNotFound => TypedResults.BadRequest("One or more tags not found."),
-                PostMomentError.MomentTypeNotFound => TypedResults.BadRequest("Moment type not found."),
-                PostMomentError.InvalidMediaType => TypedResults.BadRequest("Invalid media type."),
+                PostMomentError.TitleRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PostMomentError.ErrorSavingMoment => TypedResults.BadRequest(result.ErrorMessage),
+                PostMomentError.TimelineNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PostMomentError.TimelineAccessDenied => TypedResults.BadRequest(result.ErrorMessage),
+                PostMomentError.ActorNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PostMomentError.TagNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PostMomentError.MomentTypeNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PostMomentError.InvalidMediaType => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -153,6 +153,8 @@ public sealed class MomentsController : ControllerBase
         [FromBody] PutMomentRequest request,
         CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
         if (id != request.Id)
         {
             return TypedResults.BadRequest("ID mismatch between route and request body.");
@@ -164,12 +166,12 @@ public sealed class MomentsController : ControllerBase
             error => error switch
             {
                 PutMomentError.MomentNotFound => TypedResults.NotFound(),
-                PutMomentError.TitleRequired => TypedResults.BadRequest("Title is required."),
-                PutMomentError.ErrorUpdatingMoment => TypedResults.BadRequest("An error occurred while updating the moment."),
-                PutMomentError.ActorNotFound => TypedResults.BadRequest("One or more actors not found."),
-                PutMomentError.TagNotFound => TypedResults.BadRequest("One or more tags not found."),
-                PutMomentError.MomentTypeNotFound => TypedResults.BadRequest("Moment type not found."),
-                PutMomentError.InvalidMediaType => TypedResults.BadRequest("Invalid media type."),
+                PutMomentError.TitleRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PutMomentError.ErrorUpdatingMoment => TypedResults.BadRequest(result.ErrorMessage),
+                PutMomentError.ActorNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PutMomentError.TagNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PutMomentError.MomentTypeNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PutMomentError.InvalidMediaType => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -196,7 +198,7 @@ public sealed class MomentsController : ControllerBase
             error => error switch
             {
                 DeleteMomentError.MomentNotFound => TypedResults.NotFound(),
-                DeleteMomentError.ErrorDeletingMoment => TypedResults.BadRequest("An error occurred while deleting the moment."),
+                DeleteMomentError.ErrorDeletingMoment => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );

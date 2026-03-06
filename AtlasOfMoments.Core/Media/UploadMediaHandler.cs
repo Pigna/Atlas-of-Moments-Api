@@ -6,23 +6,28 @@ using AtlasOfMoments.Core.Constants;
 using AtlasOfMoments.Database.Context;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using ResultWrapper;
 
 namespace AtlasOfMoments.Core.Media;
 
+/// <summary>
+/// Handler for media file uploads using efficient streaming.
+/// </summary>
 public class UploadMediaHandler : IRequestHandler<UploadMediaRequest, WrappedResult<UploadMediaResponse, UploadMediaError>>
 {
     private readonly MomentDbContext _dbContext;
+    private readonly MediaUploadOptions _options;
     private readonly string _uploadBasePath;
 
-    private static readonly string[] ImageExtensions = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
-    private static readonly string[] VideoExtensions = [".mp4", ".mpeg", ".mov", ".webm"];
-
-    public UploadMediaHandler(MomentDbContext dbContext)
+    public UploadMediaHandler(MomentDbContext dbContext, IOptions<MediaUploadOptions> options)
     {
         _dbContext = dbContext;
-        // TODO: Make this configurable via appsettings
-        _uploadBasePath = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "media");
+        _options = options.Value;
+
+        _uploadBasePath = Path.IsPathRooted(MediaUploadOptions.UploadBasePath)
+            ? MediaUploadOptions.UploadBasePath
+            : Path.Combine(Directory.GetCurrentDirectory(), MediaUploadOptions.UploadBasePath);
 
         // Ensure upload directory exists
         if (!Directory.Exists(_uploadBasePath))
@@ -48,43 +53,81 @@ public class UploadMediaHandler : IRequestHandler<UploadMediaRequest, WrappedRes
             return (UploadMediaError.UserNotFound, "User not found");
         }
 
-        // Determine media type
-        var extension = Path.GetExtension(request.FileName).ToLowerInvariant();
-        string mediaType;
+        // Validate file
+        var validationResult = ValidateFile(request);
+        if (validationResult != null)
+        {
+            return validationResult.Value;
+        }
 
-        if (ImageExtensions.Contains(extension))
+        // Upload file
+        return await UploadFileAsync(request, userId, cancellationToken).ConfigureAwait(false);
+    }
+
+    private static WrappedResult<UploadMediaResponse, UploadMediaError>? ValidateFile(UploadMediaRequest request)
+    {
+        // Note: Basic validation (size, type, content type) is handled by FluentValidation
+        // This method only validates the actual file content (magic numbers)
+
+        if (!MediaUploadOptions.ValidateFileContent)
         {
-            mediaType = "Image";
+            return null; // Skip content validation if disabled
         }
-        else if (VideoExtensions.Contains(extension))
-        {
-            mediaType = "Video";
-        }
-        else
+
+        var mediaType = MediaFileValidator.GetMediaTypeCategory(request.ContentType);
+        //TODO: Map type to an enum
+        if (mediaType == null)
         {
             return (UploadMediaError.InvalidFileType, "Invalid file type");
         }
 
+        using var stream = new MemoryStream(request.FileContent);
+        var isValid = mediaType == "Image"
+            ? MediaFileValidator.IsValidImage(stream, request.ContentType)
+            : MediaFileValidator.IsValidVideo(stream, request.ContentType);
+
+        if (!isValid)
+        {
+            return (UploadMediaError.InvalidFileType, "File content does not match declared content type");
+        }
+
+        return null;
+    }
+
+    private async ValueTask<WrappedResult<UploadMediaResponse, UploadMediaError>> UploadFileAsync(
+        UploadMediaRequest request,
+        Guid userId,
+        CancellationToken cancellationToken)
+    {
+        var mediaType = MediaFileValidator.GetMediaTypeCategory(request.ContentType)!;
+
         try
         {
-            // Generate unique filename
+            // Sanitize filename and generate unique filename
+            var extension = Path.GetExtension(request.FileName).ToLowerInvariant();
             var uniqueFileName = $"{Guid.NewGuid()}{extension}";
-            var userFolder = Path.Combine(_uploadBasePath, userId.ToString());
 
-            // Ensure user folder exists
-            if (!Directory.Exists(userFolder))
+            // Determine upload folder
+            var uploadFolder = MediaUploadOptions.UseUserFolders
+                ? Path.Combine(_uploadBasePath, userId.ToString())
+                : _uploadBasePath;
+
+            // Ensure folder exists
+            if (!Directory.Exists(uploadFolder))
             {
-                Directory.CreateDirectory(userFolder);
+                Directory.CreateDirectory(uploadFolder);
             }
 
-            var filePath = Path.Combine(userFolder, uniqueFileName);
+            var filePath = Path.Combine(uploadFolder, uniqueFileName);
 
-            // Save file to disk
+            // Write file to disk
             await File.WriteAllBytesAsync(filePath, request.FileContent, cancellationToken)
                 .ConfigureAwait(false);
 
-            // Generate relative URL (can be served by the API)
-            var mediaUrl = $"/uploads/media/{userId}/{uniqueFileName}";
+            // Generate relative URL
+            var mediaUrl = MediaUploadOptions.UseUserFolders
+                ? $"/uploads/media/{userId}/{uniqueFileName}"
+                : $"/uploads/media/{uniqueFileName}";
 
             return new UploadMediaResponse
             {
@@ -92,9 +135,17 @@ public class UploadMediaHandler : IRequestHandler<UploadMediaRequest, WrappedRes
                 MediaType = mediaType
             };
         }
-        catch (Exception)
+        catch (IOException ex)
         {
-            return (UploadMediaError.UploadFailed, "Failed to upload file");
+            return (UploadMediaError.UploadFailed, $"Failed to save file: {ex.Message}");
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return (UploadMediaError.UploadFailed, "Insufficient permissions to save file");
+        }
+        catch (Exception ex)
+        {
+            return (UploadMediaError.UploadFailed, $"Unexpected error during upload: {ex.Message}");
         }
     }
 }

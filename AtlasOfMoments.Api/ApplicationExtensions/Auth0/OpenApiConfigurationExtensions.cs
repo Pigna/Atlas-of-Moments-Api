@@ -18,18 +18,4 @@ internal static class OpenApiConfigurationExtensions
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
         services.AddAuthorization();
     }
-
-    // private static void ConfigureApiInfo(OpenApiDocument document, IConfiguration configuration)
-    // {
-    //     var apiConfig = configuration.GetSection("Api");
-    //     document.Info.Version = apiConfig["Version"] ?? "1.0";
-    //     document.Info.Title = apiConfig["Title"] ?? "Atlas of Moments API";
-    //     document.Info.Description = apiConfig["Description"] ?? "API for managing moments in the Atlas of Moments application.";
-    //
-    //     var contactName = apiConfig.GetSection("Contact")["Name"];
-    //     if (!string.IsNullOrEmpty(contactName))
-    //     {
-    //         document.Info.Contact = new OpenApiContact { Name = contactName };
-    //     }
-    // }
 }

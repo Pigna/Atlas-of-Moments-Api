@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using AtlasOfMoments.Database.ApplicationExtensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
 using Scalar.AspNetCore;
 
 namespace AtlasOfMoments.Api.ApplicationExtensions;
@@ -36,10 +37,12 @@ internal static class WebApplicationExtensions
         app.MigrateDatabase();
         await app.SeedDatabaseAsync();
 
-        //TODO: Add check for environment and only use in development
-        app.MapOpenApi();
-
-        app.UseScalar();
+        // Only expose OpenAPI/Scalar in development for security
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapOpenApi();
+            app.UseScalar();
+        }
 
         app.MapControllers();
         // app.MapHealthChecks("/health").AllowAnonymous();

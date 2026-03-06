@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.Net.Mime;
 using System.Threading;
 using System.Threading.Tasks;
@@ -46,7 +46,7 @@ public sealed class TimelinesController : ControllerBase
         return result.Match<Results<Ok<GetTimelinesResponse>, BadRequest<string>>>(success => TypedResults.Ok(success),
             error => error switch
             {
-                GetTimelinesError.ErrorRetrievingTimelines => TypedResults.BadRequest("An error occurred while retrieving timelines."),
+                GetTimelinesError.ErrorRetrievingTimelines => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -72,7 +72,7 @@ public sealed class TimelinesController : ControllerBase
             error => error switch
             {
                 GetTimelineError.TimelineNotFound => TypedResults.NotFound(),
-                GetTimelineError.Error => TypedResults.BadRequest("An error occurred while processing the request."),
+                GetTimelineError.Error => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -94,10 +94,10 @@ public sealed class TimelinesController : ControllerBase
             success => TypedResults.Created($"/timelines/{success.Timeline.TimelineId}", success),
             error => error switch
             {
-                PostTimelineError.NameRequired => TypedResults.BadRequest("Name is required."),
-                PostTimelineError.ErrorSavingTimeline => TypedResults.BadRequest("An error occurred while creating the timeline."),
-                PostTimelineError.MapComponentNotFound => TypedResults.BadRequest("Map component not found."),
-                PostTimelineError.MapComponentMustBeWorld => TypedResults.BadRequest("Timeline must be linked to a World-level map component."),
+                PostTimelineError.NameRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PostTimelineError.ErrorSavingTimeline => TypedResults.BadRequest(result.ErrorMessage),
+                PostTimelineError.MapComponentNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PostTimelineError.MapComponentMustBeWorld => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -116,6 +116,8 @@ public sealed class TimelinesController : ControllerBase
         [FromBody] PutTimelineRequest request,
         CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
         if (id != request.Id)
         {
             return TypedResults.BadRequest("ID mismatch between route and request body.");
@@ -126,10 +128,10 @@ public sealed class TimelinesController : ControllerBase
             error => error switch
             {
                 PutTimelineError.TimelineNotFound => TypedResults.NotFound(),
-                PutTimelineError.NameRequired => TypedResults.BadRequest("Name is required."),
-                PutTimelineError.ErrorUpdatingTimeline => TypedResults.BadRequest("An error occurred while updating the timeline."),
-                PutTimelineError.MapComponentNotFound => TypedResults.BadRequest("Map component not found."),
-                PutTimelineError.MapComponentMustBeWorld => TypedResults.BadRequest("Timeline must be linked to a World-level map component."),
+                PutTimelineError.NameRequired => TypedResults.BadRequest(result.ErrorMessage),
+                PutTimelineError.ErrorUpdatingTimeline => TypedResults.BadRequest(result.ErrorMessage),
+                PutTimelineError.MapComponentNotFound => TypedResults.BadRequest(result.ErrorMessage),
+                PutTimelineError.MapComponentMustBeWorld => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
@@ -155,7 +157,7 @@ public sealed class TimelinesController : ControllerBase
             error => error switch
             {
                 DeleteTimelineError.TimelineNotFound => TypedResults.NotFound(),
-                DeleteTimelineError.ErrorDeletingTimeline => TypedResults.BadRequest("An error occurred while deleting the timeline."),
+                DeleteTimelineError.ErrorDeletingTimeline => TypedResults.BadRequest(result.ErrorMessage),
                 var _ => throw new ArgumentOutOfRangeException(nameof(error), error, null)
             }
         );
